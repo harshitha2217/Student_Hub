@@ -1,0 +1,12 @@
+# Student Hub theme
+# A light theme keeps Streamlit widgets, data tables and charts readable and
+# consistent with the purple-and-white application shell. The login page keeps
+# its own explicit styling in static/style.css.
+
+[theme]
+base = "light"
+primaryColor = "#6D3FC0"
+backgroundColor = "#F6F4FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#2C2140"
+font = "sans serif"
