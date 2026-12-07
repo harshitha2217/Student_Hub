@@ -1,9 +1,4 @@
-/* ==========================================================================
-   STUDENT HUB — APPLICATION DESIGN SYSTEM
-   --------------------------------------------------------------------------
-   Loaded after static/style.css. The login screen keeps its original styles;
-   everything below only affects the signed-in application shell.
-   ========================================================================== */
+
 
 :root {
     --sh-purple-900: #2b1a47;
@@ -33,9 +28,6 @@
     --sh-shadow-hover: 0 2px 6px rgba(44, 33, 64, .07);
 }
 
-/* --------------------------------------------------------------------------
-   APP CANVAS
-   -------------------------------------------------------------------------- */
 
 body:has(.st-key-page-shell) .stApp {
     background: var(--sh-bg) !important;
@@ -53,14 +45,12 @@ body:has(.st-key-page-shell) header[data-testid="stHeader"] {
     pointer-events: none !important;
 }
 
-/* Keep the sidebar expand control usable while the rest of the overlay
-   header stays click-through so it never covers page content. */
+
 body:has(.st-key-page-shell) header[data-testid="stHeader"] button {
     pointer-events: auto !important;
 }
 
-/* When the sidebar is collapsed the expand control sits inside the page
-   header's top edge, so reserve a little room for it. */
+
 body:has(.st-key-page-shell):has([data-testid="stExpandSidebarButton"])
     [data-testid="stMainBlockContainer"],
 body:has(.st-key-page-shell):has([data-testid="stExpandSidebarButton"])
@@ -110,9 +100,6 @@ body:has(.st-key-page-shell) .block-container {
     color: var(--sh-purple-600);
 }
 
-/* --------------------------------------------------------------------------
-   SIDEBAR — compact 242px navigation rail
-   -------------------------------------------------------------------------- */
 
 section[data-testid="stSidebar"] {
     width: 242px !important;
@@ -168,7 +155,6 @@ section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button:
     border-radius: 7px;
 }
 
-/* Brand ------------------------------------------------------------------ */
 
 .st-key-sidebar-brand {
     padding: 4px 4px 14px !important;
@@ -230,7 +216,6 @@ section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button:
     text-transform: uppercase;
 }
 
-/* Navigation ------------------------------------------------------------- */
 
 section[data-testid="stSidebar"] .nav-heading {
     margin: 0 0 7px 10px !important;
@@ -309,7 +294,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_nav_"] button[kind="sec
     color: #ffffff !important;
 }
 
-/* Footer ----------------------------------------------------------------- */
 
 .st-key-sidebar-footer,
 [data-testid="stSidebarUserContent"] [data-testid="stElementContainer"]:has(.st-key-sidebar-footer) {
@@ -391,9 +375,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     border-color: rgba(255, 255, 255, .34) !important;
 }
 
-/* --------------------------------------------------------------------------
-   PAGE HEADER
-   -------------------------------------------------------------------------- */
 
 .sh-page-header {
     position: relative;
@@ -476,9 +457,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     white-space: nowrap;
 }
 
-/* --------------------------------------------------------------------------
-   SECTION HEADINGS
-   -------------------------------------------------------------------------- */
 
 .sh-section-heading {
     margin: 14px 0 8px;
@@ -509,9 +487,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     line-height: 1.45;
 }
 
-/* --------------------------------------------------------------------------
-   SUMMARY CARDS
-   -------------------------------------------------------------------------- */
 
 .sh-stat {
     display: flex;
@@ -587,7 +562,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     line-height: 1.4;
 }
 
-/* Compact inline metrics ------------------------------------------------- */
 
 .sh-mini-metric {
     display: flex;
@@ -615,7 +589,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     line-height: 1;
 }
 
-/* Insight strip ---------------------------------------------------------- */
 
 .sh-insight-bar {
     display: grid;
@@ -663,9 +636,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     font-size: 10px;
 }
 
-/* --------------------------------------------------------------------------
-   FILTER BAR
-   -------------------------------------------------------------------------- */
 
 .st-key-dash-filters,
 .st-key-directory-filters {
@@ -709,9 +679,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     flex: 0 0 6px;
 }
 
-/* --------------------------------------------------------------------------
-   FORMS AND INPUTS
-   -------------------------------------------------------------------------- */
 
 .st-key-page-shell [data-testid="stForm"] {
     padding: 18px 20px 20px !important;
@@ -794,7 +761,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     border-color: var(--sh-border) !important;
 }
 
-/* Select boxes ----------------------------------------------------------- */
 
 .st-key-page-shell [data-testid="stSelectbox"] [data-baseweb="select"] > div {
     min-height: 38px !important;
@@ -836,7 +802,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     background: var(--sh-purple-100) !important;
 }
 
-/* Date fields ------------------------------------------------------------ */
 
 .st-key-page-shell [data-testid="stDateInputField"] {
     min-height: 38px !important;
@@ -877,7 +842,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     color: var(--sh-text) !important;
 }
 
-/* Checkboxes ------------------------------------------------------------- */
 
 .st-key-page-shell [data-testid="stCheckbox"] label,
 .st-key-page-shell [data-testid="stCheckbox"] p {
@@ -885,9 +849,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     font-size: 12px !important;
 }
 
-/* --------------------------------------------------------------------------
-   BUTTONS
-   -------------------------------------------------------------------------- */
 
 .st-key-page-shell [data-testid="stButton"] button,
 .st-key-page-shell [data-testid="stFormSubmitButton"] button,
@@ -948,9 +909,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     color: var(--sh-purple-700) !important;
 }
 
-/* Primary download buttons keep the purple treatment and white label. The
-   generic download rule above makes every download button white, which left
-   the primary PDF button with invisible white text on a white background. */
 
 .st-key-page-shell [data-testid="stDownloadButton"] button[kind="primary"],
 .st-key-page-shell [data-testid="stDownloadButton"] button[kind="primaryFormSubmit"] {
@@ -974,7 +932,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     -webkit-text-fill-color: #ffffff !important;
 }
 
-/* Destructive actions keep the same size but use a clear red treatment. */
 
 .st-key-delete_student_submit button,
 .st-key-delete_subject_submit button,
@@ -996,9 +953,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     transform: none !important;
 }
 
-/* --------------------------------------------------------------------------
-   TABS
-   -------------------------------------------------------------------------- */
 
 .st-key-page-shell [data-testid="stTabs"] [data-baseweb="tab-list"] {
     display: inline-flex;
@@ -1049,9 +1003,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     gap: 12px !important;
 }
 
-/* --------------------------------------------------------------------------
-   CARDS, TABLES, EXPANDERS
-   -------------------------------------------------------------------------- */
 
 .st-key-page-shell [data-testid="stVerticalBlockBorderWrapper"] {
     padding: 2px !important;
@@ -1095,9 +1046,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     font-weight: 650 !important;
 }
 
-/* --------------------------------------------------------------------------
-   ALERTS
-   -------------------------------------------------------------------------- */
 
 .st-key-page-shell [data-testid="stAlert"] {
     border-radius: 10px;
@@ -1171,9 +1119,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     -webkit-text-fill-color: #1f4b8f !important;
 }
 
-/* --------------------------------------------------------------------------
-   CHARTS
-   -------------------------------------------------------------------------- */
 
 .st-key-page-shell [data-testid="stVegaLiteChart"] {
     padding: 2px 0;
@@ -1191,9 +1136,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     background: transparent !important;
 }
 
-/* --------------------------------------------------------------------------
-   STUDENT BANNER
-   -------------------------------------------------------------------------- */
 
 .sh-student-card {
     display: flex;
@@ -1277,9 +1219,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     line-height: 1.45;
 }
 
-/* --------------------------------------------------------------------------
-   GRADE PILLS AND BREAKDOWN
-   -------------------------------------------------------------------------- */
 
 .sh-grade {
     display: inline-grid;
@@ -1365,9 +1304,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     text-align: right;
 }
 
-/* --------------------------------------------------------------------------
-   EMPTY STATES
-   -------------------------------------------------------------------------- */
 
 .sh-empty {
     display: flex;
@@ -1404,9 +1340,6 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
     font-size: 11.5px;
 }
 
-/* --------------------------------------------------------------------------
-   RESPONSIVE
-   -------------------------------------------------------------------------- */
 
 @media (max-width: 1180px) {
     body:has(.st-key-page-shell) [data-testid="stMainBlockContainer"],
@@ -1502,6 +1435,3 @@ section[data-testid="stSidebar"] [class*="st-key-sidebar_logout"] button:hover {
         min-height: 32px !important;
     }
 }
-
-
-

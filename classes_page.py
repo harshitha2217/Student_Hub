@@ -121,9 +121,6 @@ def show_classes_page() -> None:
         ["Subjects", "Add Subject", "Edit / Delete Subject"]
     )
 
-    # ------------------------------------------------------------------
-    # Subject list
-    # ------------------------------------------------------------------
     with subject_tab:
         subject_rows = get_subject_rows(class_id)
 
@@ -172,9 +169,6 @@ def show_classes_page() -> None:
                 "Add a subject using the Add Subject tab.",
             )
 
-    # ------------------------------------------------------------------
-    # Add subject
-    # ------------------------------------------------------------------
     with add_tab:
         section_heading(
             "CURRICULUM",
@@ -214,9 +208,6 @@ def show_classes_page() -> None:
                 else:
                     st.error(message)
 
-    # ------------------------------------------------------------------
-    # Edit / delete subject
-    # ------------------------------------------------------------------
     with edit_tab:
         subject_rows = get_subject_rows(class_id)
 

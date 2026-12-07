@@ -19,10 +19,6 @@ from utils import (
 )
 
 
-# ---------------------------------------------------------------------------
-# Options and lookups
-# ---------------------------------------------------------------------------
-
 def get_exam_options():
     conn = get_connection()
     try:
@@ -113,10 +109,6 @@ def get_marks_map(student_id, exam_name, academic_year) -> dict[int, float]:
     finally:
         conn.close()
 
-
-# ---------------------------------------------------------------------------
-# Marks entry
-# ---------------------------------------------------------------------------
 
 def save_marks(
     student_id,
@@ -263,10 +255,6 @@ def clear_exam_marks(student_id, exam_name, academic_year) -> tuple[bool, str]:
     finally:
         conn.close()
 
-
-# ---------------------------------------------------------------------------
-# Reports
-# ---------------------------------------------------------------------------
 
 def get_class_performance(class_id, section=None, exam_name=None, academic_year=None):
     """Per-student totals for one exam, ranked highest percentage first."""

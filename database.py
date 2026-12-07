@@ -12,10 +12,6 @@ from datetime import datetime
 from pathlib import Path
 
 
-# ==================================================
-# DATABASE LOCATION
-# ==================================================
-
 BASE_DIR = Path(__file__).resolve().parent
 
 DB_PATH = Path(
@@ -34,10 +30,6 @@ DEFAULT_EXAMS = [
 ]
 
 
-# ==================================================
-# DATABASE CONNECTION
-# ==================================================
-
 def get_connection():
 
     conn = sqlite3.connect(DB_PATH)
@@ -48,10 +40,6 @@ def get_connection():
 
     return conn
 
-
-# ==================================================
-# MIGRATE ROLL NUMBER UNIQUENESS
-# ==================================================
 
 STUDENT_COLUMNS = [
     "id",
@@ -154,7 +142,6 @@ def migrate_student_roll_numbers():
         has_class_unique = ["class_id", "admission_no"] in unique_indexes
         has_global_unique = ["admission_no"] in unique_indexes
 
-        # Already migrated: composite unique exists and no global unique.
         if has_class_unique and not has_global_unique:
             return
 
@@ -225,7 +212,6 @@ def migrate_student_roll_numbers():
 
         print(f"Database backup created: {backup_path}")
 
-        # Foreign keys must be disabled before the table swap.
         conn.execute("PRAGMA foreign_keys = OFF")
 
         try:
@@ -311,7 +297,6 @@ def migrate_student_roll_numbers():
                     f"{old_count} source rows, {new_count} copied rows."
                 )
 
-            # Replace the old table, keeping copied IDs intact.
             conn.execute("DROP TABLE students")
 
             conn.execute("""
@@ -350,10 +335,6 @@ def migrate_student_roll_numbers():
         conn.close()
 
 
-# ==================================================
-# CREATE TABLES
-# ==================================================
-
 def create_tables():
 
     conn = get_connection()
@@ -362,9 +343,6 @@ def create_tables():
 
         cursor = conn.cursor()
 
-        # ------------------------------------------
-        # TEACHER LOGIN TABLE
-        # ------------------------------------------
 
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS users (
@@ -379,9 +357,6 @@ def create_tables():
             )
         """)
 
-        # ------------------------------------------
-        # CLASSES TABLE
-        # ------------------------------------------
 
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS classes (
@@ -392,9 +367,6 @@ def create_tables():
             )
         """)
 
-        # ------------------------------------------
-        # STUDENTS TABLE
-        # ------------------------------------------
 
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS students (
@@ -428,9 +400,6 @@ def create_tables():
             )
         """)
 
-        # ------------------------------------------
-        # SUBJECTS TABLE
-        # ------------------------------------------
 
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS subjects (
@@ -450,9 +419,6 @@ def create_tables():
             )
         """)
 
-        # ------------------------------------------
-        # MARKS TABLE
-        # ------------------------------------------
 
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS marks (
@@ -485,9 +451,6 @@ def create_tables():
             )
         """)
 
-        # ------------------------------------------
-        # INSERT CLASSES 1 TO 10
-        # ------------------------------------------
 
         for number in range(1, 11):
 
@@ -498,9 +461,6 @@ def create_tables():
 
         conn.commit()
 
-        # ------------------------------------------
-        # CLASS-WISE SUBJECTS
-        # ------------------------------------------
 
         subject_structure = {
 
@@ -618,15 +578,9 @@ def create_tables():
 
         conn.close()
 
-    # ------------------------------------------
-    # MIGRATE OLD STUDENT TABLE IF NECESSARY
-    # ------------------------------------------
 
     migrate_student_roll_numbers()
 
-    # ------------------------------------------
-    # CREATE INDEXES AFTER MIGRATION
-    # ------------------------------------------
 
     conn = get_connection()
 
@@ -658,10 +612,6 @@ def create_tables():
 
         conn.close()
 
-
-# ==================================================
-# CLASS HELPERS
-# ==================================================
 
 def get_classes():
 
@@ -705,10 +655,6 @@ def get_class_options():
     }
 
 
-# ==================================================
-# SUBJECT HELPERS
-# ==================================================
-
 def get_subjects(class_id):
 
     conn = get_connection()
@@ -751,10 +697,6 @@ def get_subject_by_id(subject_id):
 
         conn.close()
 
-
-# ==================================================
-# RUN DATABASE SETUP
-# ==================================================
 
 if __name__ == "__main__":
 

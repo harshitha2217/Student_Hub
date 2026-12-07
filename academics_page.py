@@ -139,9 +139,6 @@ def show_academics_page() -> None:
         on_change="rerun",
     )
 
-    # ==================================================================
-    # MARKS ENTRY
-    # ==================================================================
     with tabs[0]:
         section_heading(
             "ASSESSMENT",
@@ -300,7 +297,6 @@ def show_academics_page() -> None:
                             mark_values,
                         )
                         if success:
-                            # Clear the entry fields once the marks are saved.
                             st.session_state["_reset_mark_inputs"] = reset_context
                             flash(message)
                             st.rerun()
@@ -334,9 +330,6 @@ def show_academics_page() -> None:
                         else:
                             st.error(message)
 
-    # ==================================================================
-    # STUDENT REPORT CARD
-    # ==================================================================
     with tabs[1]:
         section_heading(
             "REPORT CARD",
@@ -498,9 +491,6 @@ def show_academics_page() -> None:
                             height=280,
                         )
 
-    # ==================================================================
-    # CLASS PERFORMANCE
-    # ==================================================================
     with tabs[2]:
         section_heading(
             "CLASS REPORT",
@@ -645,9 +635,6 @@ def show_academics_page() -> None:
                 key="download_class_report",
             )
 
-    # ==================================================================
-    # PDF REPORT
-    # ==================================================================
     with tabs[3]:
         section_heading(
             "PDF REPORT",

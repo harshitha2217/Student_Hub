@@ -22,10 +22,6 @@ from student_operations import show_student_directory
 from ui import render_html
 
 
-# ==========================================
-# PAGE CONFIGURATION
-# ==========================================
-
 st.set_page_config(
     page_title="Student Hub | School Management System",
     page_icon="🎓",
@@ -35,10 +31,6 @@ st.set_page_config(
 
 create_tables()
 
-
-# ==========================================
-# LOAD CSS
-# ==========================================
 
 CSS_FILES = [
     BASE_DIR / "static" / "style.css",   # base + login design (preserved)
@@ -52,10 +44,6 @@ for css_path in CSS_FILES:
         st.warning(f"Please create {css_path.name}")
 
 
-# ==========================================
-# SESSION STATE
-# ==========================================
-
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
 
@@ -65,10 +53,6 @@ if "teacher_id" not in st.session_state:
 if "selected_page" not in st.session_state:
     st.session_state.selected_page = "Dashboard"
 
-
-# ==========================================
-# MAIN APPLICATION
-# ==========================================
 
 if st.session_state.logged_in:
 
@@ -81,9 +65,6 @@ if st.session_state.logged_in:
 
     teacher_email = teacher["username"]
 
-    # ======================================
-    # SIDEBAR
-    # ======================================
 
     with st.sidebar:
 
@@ -163,9 +144,6 @@ if st.session_state.logged_in:
                 st.session_state.clear()
                 st.rerun()
 
-    # ======================================
-    # PAGE ROUTING
-    # ======================================
 
     with st.container(key="page-shell"):
 
@@ -189,10 +167,6 @@ if st.session_state.logged_in:
             st.session_state.selected_page = "Dashboard"
             st.rerun()
 
-
-# ==========================================
-# LOGIN PAGE (DESIGN PRESERVED)
-# ==========================================
 
 else:
 

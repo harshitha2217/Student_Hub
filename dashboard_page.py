@@ -163,9 +163,6 @@ def show_dashboard(teacher_email: str) -> None:
 
     _insight_bar(stats, len(get_class_averages()))
 
-    # ------------------------------------------------------------------
-    # Academic insights
-    # ------------------------------------------------------------------
     section_heading(
         "ACADEMIC PERFORMANCE",
         "Subject performance",
@@ -220,9 +217,6 @@ def show_dashboard(teacher_email: str) -> None:
             else:
                 st.info("Top performers will appear after marks entry.")
 
-    # ------------------------------------------------------------------
-    # School overview and student support
-    # ------------------------------------------------------------------
     section_heading(
         "SCHOOL OVERVIEW",
         "Class overview",

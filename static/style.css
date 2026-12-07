@@ -1,8 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-/* ==========================================
-   GLOBAL
-========================================== */
 
 * {
     font-family: 'Inter', sans-serif;
@@ -31,9 +28,6 @@ footer,
     display: none !important;
 }
 
-/* ==========================================
-   LOGIN PAGE - ORIGINAL DESIGN
-========================================== */
 
 .stAppViewContainer {
     min-height: 100vh;
@@ -81,8 +75,7 @@ footer,
         0 5px 15px rgba(75, 40, 120, 0.07) !important;
 }
 
-/* The login screen is a focused, full-width card: hide the app sidebar
-   until a teacher has signed in. */
+
 body:has(.st-key-login-shell) section[data-testid="stSidebar"],
 body:has(.st-key-login-shell) [data-testid="stSidebarCollapsedControl"],
 body:has(.st-key-login-shell) [data-testid="stSidebarCollapseButton"] {
@@ -146,9 +139,6 @@ body:has(.st-key-login-shell) [data-testid="stSidebarCollapseButton"] {
     margin: 0;
 }
 
-/* ==========================================
-   LOGIN ILLUSTRATION
-========================================== */
 
 .education-scene {
     position: relative;
@@ -368,9 +358,6 @@ body:has(.st-key-login-shell) [data-testid="stSidebarCollapseButton"] {
     height: 6px;
 }
 
-/* ==========================================
-   LOGIN INTRODUCTION
-========================================== */
 
 .login-intro {
     margin-bottom: 16px;
@@ -392,9 +379,6 @@ body:has(.st-key-login-shell) [data-testid="stSidebarCollapseButton"] {
     margin: 0;
 }
 
-/* ==========================================
-   LOGIN CARD
-========================================== */
 
 .st-key-login-card {
     background: #ffffff !important;
@@ -422,9 +406,6 @@ body:has(.st-key-login-shell) [data-testid="stSidebarCollapseButton"] {
     border-radius: 15px 15px 0 0;
 }
 
-/* ==========================================
-   LOGIN INPUTS
-========================================== */
 
 .st-key-login-card .stTextInput label {
     color: #392b4d !important;
@@ -457,9 +438,6 @@ body:has(.st-key-login-shell) [data-testid="stSidebarCollapseButton"] {
     font-size: 11px !important;
 }
 
-/* ==========================================
-   LOGIN BUTTON
-========================================== */
 
 .st-key-login-card .stFormSubmitButton button {
     min-height: 47px !important;
@@ -488,9 +466,6 @@ body:has(.st-key-login-shell) [data-testid="stSidebarCollapseButton"] {
     transform: translateY(-1px);
 }
 
-/* ==========================================
-   LOGIN FOOTER
-========================================== */
 
 .login-security {
     color: #625873;
@@ -517,9 +492,6 @@ body:has(.st-key-login-shell) [data-testid="stSidebarCollapseButton"] {
     letter-spacing: 0.6px;
 }
 
-/* ==========================================
-   RESPONSIVE LOGIN
-========================================== */
 
 @media (max-height: 750px) {
 
@@ -600,11 +572,6 @@ body:has(.st-key-login-shell) [data-testid="stSidebarCollapseButton"] {
     }
 }
 
-/* ==========================================
-   LOGIN PASSWORD FIELD
-   Keep Streamlit's built-in show/hide password control available and
-   style it to match the login card. Authentication behaviour is unchanged.
-========================================== */
 
 .st-key-login-card [data-testid="stTextInputRootElement"]
     button[aria-label="Show password"],

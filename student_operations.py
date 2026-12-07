@@ -39,10 +39,6 @@ from utils import (
 GENDER_OPTIONS = ["Male", "Female", "Other"]
 
 
-# ---------------------------------------------------------------------------
-# Database operations
-# ---------------------------------------------------------------------------
-
 def get_all_students(search: str = "", class_id=None):
     """Return students filtered by search text and class."""
     where = ["1 = 1"]
@@ -85,8 +81,6 @@ def get_all_students(search: str = "", class_id=None):
             JOIN classes c ON c.id = s.class_id
         """
 
-        # An exact roll-number match takes priority. This prevents a short
-        # roll number (e.g. "3") from also matching phone numbers.
         if search:
             exact_conditions = ["LOWER(s.admission_no) = LOWER(?)"]
             exact_params: list = [search]
@@ -396,10 +390,6 @@ def delete_student(student_id: int) -> tuple[bool, str]:
         conn.close()
 
 
-# ---------------------------------------------------------------------------
-# Page helpers
-# ---------------------------------------------------------------------------
-
 def _student_detail_card(student) -> None:
     roll = (
         student["roll_number"]
@@ -433,13 +423,7 @@ def _clear_keys(keys) -> None:
         st.session_state.pop(key, None)
 
 
-# ---------------------------------------------------------------------------
-# Student Directory page
-# ---------------------------------------------------------------------------
-
 def show_student_directory() -> None:
-    # Reset the delete confirmation before the checkbox is created. A widget's
-    # session-state value cannot be changed after that widget is instantiated.
     if st.session_state.pop("_reset_delete_confirm", False):
         st.session_state["confirm_student_delete"] = False
 
@@ -467,9 +451,6 @@ def show_student_directory() -> None:
         on_change="rerun",
     )
 
-    # ------------------------------------------------------------------
-    # Search directory
-    # ------------------------------------------------------------------
     with tabs[0]:
         section_heading(
             "SEARCH & REPORTS",
@@ -568,9 +549,6 @@ def show_student_directory() -> None:
                 },
             )
 
-    # ------------------------------------------------------------------
-    # Add student
-    # ------------------------------------------------------------------
     with tabs[1]:
         section_heading(
             "NEW ADMISSION",
@@ -681,9 +659,6 @@ def show_student_directory() -> None:
             else:
                 st.error(message)
 
-    # ------------------------------------------------------------------
-    # Update student
-    # ------------------------------------------------------------------
     with tabs[2]:
         section_heading(
             "EDIT RECORD",
@@ -841,9 +816,6 @@ def show_student_directory() -> None:
                         else:
                             st.error(message)
 
-    # ------------------------------------------------------------------
-    # Delete student
-    # ------------------------------------------------------------------
     with tabs[3]:
         section_heading(
             "REMOVE RECORD",

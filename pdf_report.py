@@ -38,9 +38,6 @@ from student_operations import get_student
 from utils import calculate_age, format_date
 
 
-# The project does not store a separate school name, so the existing product
-# name is used instead of inventing one. Change these two constants if the
-# report should carry a different school name.
 SCHOOL_NAME = "STUDENT HUB"
 SCHOOL_SUBTITLE = "School Management System"
 REPORT_TITLE = "STUDENT REPORT CARD"
@@ -54,7 +51,6 @@ MARGIN_TOP = 13 * mm
 MARGIN_BOTTOM = 18 * mm
 CONTENT_WIDTH = PAGE_WIDTH - (2 * MARGIN_X)
 
-# Brand palette shared with the application.
 PURPLE_DARK = colors.HexColor("#3F1D6B")
 PURPLE = colors.HexColor("#6D3FC0")
 PURPLE_LIGHT = colors.HexColor("#F3EDFB")
@@ -227,7 +223,6 @@ def _header(
     title: str = REPORT_TITLE,
 ) -> Table:
     if LOGO_PATH.exists():
-        # Embed a small copy of the logo so the PDF stays easy to share.
         with PILImage.open(LOGO_PATH) as source:
             source.thumbnail((360, 360), PILImage.LANCZOS)
             logo_buffer = BytesIO()
