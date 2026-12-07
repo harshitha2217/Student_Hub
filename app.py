@@ -13,7 +13,7 @@ import html
 
 import streamlit as st
 
-from auth import get_teacher, login_teacher
+from auth import ensure_initial_teacher, get_teacher, has_teacher_account, login_teacher
 from database import BASE_DIR, create_tables
 from academics_page import show_academics_page
 from classes_page import show_classes_page
@@ -30,6 +30,11 @@ st.set_page_config(
 )
 
 create_tables()
+
+try:
+    ensure_initial_teacher(st.secrets.get("TEACHER_EMAIL", ""), st.secrets.get("TEACHER_PASSWORD", ""))
+except Exception:
+    pass
 
 
 CSS_FILES = [
@@ -314,8 +319,9 @@ else:
                     )
 
                     if submitted:
-
-                        if not email.strip() or not password:
+                        if not has_teacher_account():
+                            st.error("No teacher account is configured. Add TEACHER_EMAIL and TEACHER_PASSWORD in Streamlit Secrets and redeploy.")
+                        elif not email.strip() or not password:
                             st.error("Please enter your email and password.")
                         else:
                             success, teacher_id = login_teacher(

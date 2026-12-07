@@ -105,3 +105,24 @@ def get_teacher(teacher_id: int):
         ).fetchone()
     finally:
         conn.close()
+
+
+def has_teacher_account() -> bool:
+    conn = get_connection()
+    try:
+        row = conn.execute(
+            "SELECT 1 FROM users WHERE role = 'teacher' LIMIT 1"
+        ).fetchone()
+        return row is not None
+    finally:
+        conn.close()
+
+
+def ensure_initial_teacher(email: str, password: str) -> None:
+    email = (email or "").strip().lower()
+    password = password or ""
+    if not email or not password:
+        return
+    if has_teacher_account():
+        return
+    create_teacher(email, password)
