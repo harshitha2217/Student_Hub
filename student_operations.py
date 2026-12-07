@@ -441,16 +441,14 @@ def _reset_delete_selection() -> None:
     _clear_delete_roll_keys()
 
 
-def _apply_pending_update_selection() -> None:
-    """Restore the saved student after an update rerun, before widgets exist."""
-    pending = st.session_state.pop("_pending_update_selection", None)
-    if not pending:
+def _apply_pending_update_reset() -> None:
+    """Clear the update form after a successful save."""
+    if not st.session_state.pop("_pending_update_reset", False):
         return
+    _bump_epoch("update_epoch")
     _clear_update_roll_keys()
-    st.session_state["update_class"] = pending["class_name"]
-    epoch = st.session_state.get("update_epoch", 0)
-    st.session_state[f"update_roll_{epoch}"] = pending["roll_label"]
     _clear_update_fields()
+    st.session_state.pop("update_class", None)
 
 
 def _apply_pending_delete_reset() -> None:
@@ -620,12 +618,32 @@ def _render_directory_search(class_options, class_names) -> None:
 # Add student
 # ---------------------------------------------------------------------------
 
+def _apply_pending_add_clear() -> None:
+    if not st.session_state.pop("_pending_add_clear", False):
+        return
+    _clear_keys(
+        [
+            "add_roll",
+            "add_name",
+            "add_dob",
+            "add_age_display",
+            "add_gender",
+            "add_parent",
+            "add_phone",
+            "add_email",
+            "add_address",
+        ]
+    )
+
+
 def _render_add_student(class_options, class_names) -> None:
     section_heading(
         "NEW ADMISSION",
         "Register a new student",
         "Enter the details in order. Roll number must be unique within the selected class.",
     )
+
+    _apply_pending_add_clear()
 
     with st.container(key="add-student-panel"):
         row_one = st.columns([1, 1], gap="medium")
@@ -724,19 +742,7 @@ def _render_add_student(class_options, class_names) -> None:
         )
 
         if success:
-            _clear_keys(
-                [
-                    "add_roll",
-                    "add_name",
-                    "add_dob",
-                    "add_age_display",
-                    "add_gender",
-                    "add_parent",
-                    "add_phone",
-                    "add_email",
-                    "add_address",
-                ]
-            )
+            st.session_state["_pending_add_clear"] = True
             flash(message)
             st.rerun()
         else:
@@ -755,7 +761,7 @@ def _render_update_student(class_options, class_names) -> None:
         "you edit it.",
     )
 
-    _apply_pending_update_selection()
+    _apply_pending_update_reset()
 
     selected_class = st.selectbox(
         "Select Class",
@@ -907,15 +913,7 @@ def _render_update_student(class_options, class_names) -> None:
                     new_address,
                 )
                 if success:
-                    # Keep the same student on screen after the rerun, but read
-                    # the refreshed values from SQLite rather than stale state.
-                    st.session_state["_pending_update_selection"] = {
-                        "class_name": new_class,
-                        "roll_label": (
-                            f"{(new_roll or '').strip()} · "
-                            f"{(new_name or '').strip()}"
-                        ),
-                    }
+                    st.session_state["_pending_update_reset"] = True
                     flash(message)
                     st.rerun()
                 else:

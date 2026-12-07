@@ -170,6 +170,8 @@ def show_classes_page() -> None:
             if submitted:
                 success, message = add_subject(class_id, subject_name, max_marks)
                 if success:
+                    st.session_state.pop("new_subject_name", None)
+                    st.session_state.pop("new_subject_max_marks", None)
                     flash(message)
                     st.rerun()
                 else:

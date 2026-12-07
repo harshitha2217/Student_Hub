@@ -130,6 +130,16 @@ def _result_label(percentage) -> str:
 # Marks entry
 # ---------------------------------------------------------------------------
 
+def _apply_pending_marks_reset() -> None:
+    if not st.session_state.pop("_pending_marks_reset", False):
+        return
+    _bump_epoch("marks_epoch")
+    _clear_student_keys("marks_student")
+    _clear_mark_entry_state()
+    for key in ("marks_class", "marks_exam", "marks_year"):
+        st.session_state.pop(key, None)
+
+
 def _render_marks_entry(class_names, class_options, exam_options, year_options) -> None:
     section_heading(
         "ASSESSMENT",
@@ -137,6 +147,8 @@ def _render_marks_entry(class_names, class_options, exam_options, year_options) 
         "Choose the class, student, exam and academic year, then record every "
         "subject mark on this page.",
     )
+
+    _apply_pending_marks_reset()
 
     selection_cols = st.columns([1, 1.7])
 
@@ -264,6 +276,7 @@ def _render_marks_entry(class_names, class_options, exam_options, year_options) 
         )
         if success:
             st.session_state["_reset_mark_inputs"] = context
+            st.session_state["_pending_marks_reset"] = True
             _bump_epoch("mark_entry_epoch")
             flash(message)
             st.rerun()

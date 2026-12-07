@@ -1671,24 +1671,53 @@ section[data-testid="stSidebar"] .profile-copy span {
     margin-bottom:4px !important; 
 }
 
-.sh-support-panel p{ color:#5E7185 !important; font-size:13px !important; margin-bottom:14px !important; }
-.sh-support-table{ width:100%; border-collapse:separate; border-spacing:0; font-size:13px; }
-.sh-support-table th{
-    text-align:left; padding:12px 10px; color:#4F6478 !important;
-    font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.8px;
-    border-bottom:1px solid #DCE8F3; background:#F8FBFE;
+.sh-support-panel p{ 
+    color:#5E7185 !important; 
+    font-size:13px !important; 
+    margin-bottom:14px !important; 
 }
+
+.sh-support-table{ 
+    width:100%; 
+    border-collapse:separate; 
+    border-spacing:0; 
+    font-size:13px; 
+}
+
+.sh-support-table th{
+    text-align:left; 
+    padding:12px 10px; 
+    color:#4F6478 !important;
+    font-size:11px; 
+    font-weight:800; 
+    text-transform:uppercase; 
+    letter-spacing:.8px;
+    border-bottom:1px solid #DCE8F3; 
+    background:#F8FBFE;
+}
+
 .sh-support-table td{
-    padding:12px 10px; color:#1F2D3D !important; border-bottom:1px solid #EAF1F7;
+    padding:12px 10px; 
+    color:#1F2D3D !important; 
+    border-bottom:1px solid #EAF1F7;
     vertical-align:middle;
 }
+
 .sh-support-table tr:last-child td{ border-bottom:none; }
-.sh-support-score{ color:#D06A6A !important; font-weight:800 !important; }
+.sh-support-score{ 
+    color:#D06A6A !important; 
+    font-weight:800 !important; 
+}
 
 .sh-profile{
-    background:#FFFFFF !important; border:1px solid #DCE8F3 !important; border-radius:18px !important;
-    box-shadow: 0 8px 22px rgba(31,58,95,.05) !important; overflow:hidden; margin: 10px 0 8px;
+    background:#FFFFFF !important; 
+    border:1px solid #DCE8F3 !important; 
+    border-radius:18px !important;
+    box-shadow: 0 8px 22px rgba(31,58,95,.05) !important; 
+    overflow:hidden; 
+    margin: 10px 0 8px;
 }
+
 .sh-profile-head{ 
     padding:20px 22px; 
     background: linear-gradient(135deg,#F7FAFD 0%, #EDF4FB 100%) !important; 
