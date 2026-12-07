@@ -12,6 +12,7 @@ from datetime import date, datetime
 
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
+# Ordered highest -> lowest. Used for report cards and charts.
 GRADE_BANDS = [
     ("A+", 90.0),
     ("A", 80.0),
@@ -24,6 +25,10 @@ GRADE_BANDS = [
 
 GRADE_ORDER = [name for name, _ in GRADE_BANDS]
 
+
+# ---------------------------------------------------------------------------
+# Dates
+# ---------------------------------------------------------------------------
 
 def calculate_age(dob):
     """Return age in completed years for a date or ISO date string."""
@@ -76,6 +81,10 @@ def academic_year_options(extra_years=None) -> list[str]:
     return years
 
 
+# ---------------------------------------------------------------------------
+# Grades
+# ---------------------------------------------------------------------------
+
 def grade_for(percentage) -> str:
     """Grade for a percentage, or '—' when no assessment exists."""
     if percentage is None:
@@ -116,6 +125,10 @@ def grade_distribution(percentages) -> list[dict]:
         if counts[grade] > 0
     ]
 
+
+# ---------------------------------------------------------------------------
+# Validation
+# ---------------------------------------------------------------------------
 
 def valid_email(email: str) -> bool:
     return bool(EMAIL_PATTERN.match(email.strip()))

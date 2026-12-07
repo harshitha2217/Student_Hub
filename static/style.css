@@ -1,19 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
+/* ==========================================
+   GLOBAL
+========================================== */
 
 * {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     box-sizing: border-box;
 }
 
+html, body, [class*="css"] {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body { background: #F4F8FC !important; color: #1F2D3D !important; }
+
 .stApp {
-    background: linear-gradient(
-        135deg,
-        #e9e0f7 0%,
-        #f7f4fc 50%,
-        #e8e0f5 100%
-    ) !important;
-    color: #302344;
+    background: #F4F8FC !important;
+    color: #1F2D3D !important;
+}
+
+h1, h2, h3, .brand-heading h1, .login-card-heading, .sidebar-brand-text strong {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
 }
 
 header[data-testid="stHeader"] {
@@ -28,53 +37,28 @@ footer,
     display: none !important;
 }
 
+/* ==========================================
+   LOGIN PAGE - COMPACT NUDE PROFESSIONAL
+========================================== */
 
-.stAppViewContainer {
-    min-height: 100vh;
+body:has(.st-key-login-shell) .stAppViewContainer,
+body:has(.st-key-login-shell) .main {
+    height: 100vh !important;
+    min-height: 100vh !important;
+    overflow: hidden !important;
 }
 
-.main {
-    min-height: 100vh;
-}
-
-.block-container {
-    max-width: 1250px !important;
-    min-height: 100vh;
-    padding: 20px 25px !important;
+body:has(.st-key-login-shell) .block-container {
+    max-width: 1180px !important;
+    min-height: 100vh !important;
+    height: 100vh !important;
+    padding: 18px 24px !important;
     margin: 0 auto !important;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    justify-content: safe center;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    overflow: hidden !important;
 }
-
-.st-key-login-shell {
-    width: 100%;
-    max-width: 1100px;
-    margin: auto !important;
-    padding: 27px !important;
-
-    background: linear-gradient(
-        135deg,
-        #ffffff 0%,
-        #fcfaff 55%,
-        #f2ebfc 100%
-    ) !important;
-
-    border: 1px solid #dfd1f1 !important;
-    border-radius: 24px !important;
-
-    box-shadow:
-        0 22px 55px rgba(75, 40, 120, 0.15),
-        0 5px 15px rgba(75, 40, 120, 0.07) !important;
-}
-
-.st-key-login-shell:hover {
-    box-shadow:
-        0 25px 65px rgba(75, 40, 120, 0.18),
-        0 5px 15px rgba(75, 40, 120, 0.07) !important;
-}
-
 
 body:has(.st-key-login-shell) section[data-testid="stSidebar"],
 body:has(.st-key-login-shell) [data-testid="stSidebarCollapsedControl"],
@@ -82,531 +66,351 @@ body:has(.st-key-login-shell) [data-testid="stSidebarCollapseButton"] {
     display: none !important;
 }
 
-.st-key-login-shell [data-testid="stHorizontalBlock"] {
-    align-items: center !important;
-    gap: 25px !important;
+body:has(.st-key-login-shell) .stAppViewContainer,
+body:has(.st-key-login-shell) .main,
+body:has(.st-key-login-shell) [data-testid="stAppViewContainer"] {
+    background: #F4F8FC !important;
+}
+body:has(.st-key-login-shell) .st-key-login-shell {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto !important;
+    padding: 34px 36px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #DCE8F3 !important;
+    border-radius: 28px !important;
+    box-shadow: 0 24px 60px -24px rgba(31, 58, 95, 0.18) !important;
+    overflow: hidden !important;
+    color: #1F2D3D !important;
 }
 
-.st-key-login-shell [data-testid="column"] {
+body:has(.st-key-login-shell) .st-key-login-shell [data-testid="stHorizontalBlock"] {
+    align-items: center !important;
+    gap: 28px !important;
+}
+body:has(.st-key-login-shell) .st-key-login-shell [data-testid="column"] {
     min-width: 0 !important;
 }
 
+/* Left brand panel */
+.login-brand-panel { padding: 4px 8px 4px 2px !important; }
 .logo-fallback {
-    color: #351b59;
-    font-size: 29px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    padding: 12px 18px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #3B82C4 0%, #5A9BD5 100%);
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-size: 15px;
     font-weight: 800;
-    padding: 15px 0;
-    letter-spacing: 1px;
+    letter-spacing: 1.4px;
+    box-shadow: 0 10px 22px rgba(59,130,196,.20);
 }
-
-.st-key-login-shell div[data-testid="stImage"] {
-    margin: 0 0 8px !important;
-}
-
+.st-key-login-shell div[data-testid="stImage"] { margin: 0 0 10px !important; }
 .st-key-login-shell div[data-testid="stImage"] img {
-    width: 190px !important;
-    height: 100px !important;
-    object-fit: contain !important;
-    object-position: left center !important;
+    width: 180px !important; height: auto !important; max-height: 90px !important;
+    object-fit: contain !important; object-position: left center !important;
 }
 
-.brand-heading {
-    margin-top: 3px;
+.brand-pill{
+    display:inline-flex !important; align-items:center;
+    padding:7px 14px; margin: 0 0 16px;
+    border-radius:999px; background:#EDF4FB; border:1px solid #D7E5F2;
+    color:#6F5245 !important; -webkit-text-fill-color:#6F5245 !important;
+    font-size:10.5px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase;
 }
-
-.brand-small {
-    color: #7544b7;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.7px;
-    margin-bottom: 13px;
-}
-
+.brand-heading { margin-top: 0; }
 .brand-heading h1 {
-    color: #321d50 !important;
-    font-size: clamp(27px, 3vw, 38px);
-    font-weight: 800;
-    line-height: 1.17;
-    letter-spacing: -1.1px;
-    margin: 0 0 13px;
+    color: #16283A !important; -webkit-text-fill-color:#16283A !important;
+    font-size: clamp(30px, 3.2vw, 42px) !important;
+    font-weight: 800 !important; line-height: 1.12 !important;
+    letter-spacing: -0.8px; margin: 0 0 14px !important;
+    font-family: 'Plus Jakarta Sans','Inter',sans-serif !important;
 }
-
+.brand-gradient{ color:#3B82C4 !important; -webkit-text-fill-color:#3B82C4 !important; background:none !important; }
 .brand-heading p {
-    color: #686078;
-    font-size: 12px;
-    line-height: 1.8;
-    max-width: 430px;
-    margin: 0;
+    color: #4F6478 !important; -webkit-text-fill-color:#4F6478 !important;
+    font-size: 14px; line-height: 1.75; max-width: 420px; margin: 0;
+}
+.brand-tags{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+.brand-tags span{
+    padding:8px 14px; border-radius:999px; background:#F3F8FC; border:1px solid #DCE8F3;
+    color:#3E5A73 !important; -webkit-text-fill-color:#3E5A73 !important; font-size:12px; font-weight:600;
 }
 
-
-.education-scene {
-    position: relative;
-    width: 100%;
-    max-width: 470px;
-    height: 220px;
-    margin-top: 15px;
-    overflow: hidden;
-    border-radius: 15px;
-}
-
-.scene-circle {
-    position: absolute;
-    width: 225px;
-    height: 225px;
-    border-radius: 50%;
-    background: #eee5fb;
-    top: 5px;
-    left: 35%;
-}
-
-.book-stack {
-    position: absolute;
-    width: 180px;
-    height: 105px;
-    bottom: 18px;
-    left: 2%;
-    z-index: 2;
-    transform: rotate(-5deg);
-}
-
-.book {
-    position: absolute;
-    height: 23px;
-    border-radius: 5px 9px 9px 5px;
-    box-shadow: 0 5px 10px rgba(40, 20, 70, 0.13);
-}
-
-.book-one {
-    width: 165px;
-    bottom: 0;
-    left: 5px;
-    background: #7042b5;
-    border-bottom: 5px solid #4b287e;
-}
-
-.book-two {
-    width: 175px;
-    bottom: 25px;
-    background: #f1bd52;
-    border-bottom: 5px solid #d59a32;
-}
-
-.book-three {
-    width: 145px;
-    bottom: 50px;
-    left: 15px;
-    background: #ffffff;
-    border-bottom: 5px solid #d9cdec;
-}
-
-.scene-laptop {
-    position: absolute;
-    width: 180px;
-    height: 125px;
-    left: 36%;
-    bottom: 27px;
-    z-index: 4;
-}
-
-.laptop-screen {
-    position: relative;
-    height: 105px;
-    padding: 11px;
-    background: #302044;
-    border: 7px solid #604c7e;
-    border-radius: 10px 10px 5px 5px;
-    box-shadow: 0 12px 20px rgba(40, 20, 70, 0.17);
-}
-
-.screen-title {
-    width: 45%;
-    height: 6px;
-    background: #c0a5e8;
-    border-radius: 5px;
-    margin-bottom: 10px;
-}
-
-.screen-line {
-    width: 85%;
-    height: 4px;
-    background: #8875a1;
-    border-radius: 5px;
-    margin: 6px 0;
-}
-
-.screen-line.short {
-    width: 60%;
-}
-
-.screen-line.medium {
-    width: 72%;
-}
-
-.screen-graph {
-    position: absolute;
-    bottom: 8px;
-    right: 12px;
-    height: 28px;
-    display: flex;
-    align-items: end;
-    gap: 4px;
-}
-
-.screen-graph span {
-    display: block;
-    width: 8px;
-    height: 13px;
-    background: #b59ae4;
-    border-radius: 3px 3px 0 0;
-}
-
-.screen-graph span:nth-child(2) {
-    height: 22px;
-    background: #efbd4f;
-}
-
-.screen-graph span:nth-child(3) {
-    height: 17px;
-}
-
-.screen-graph span:nth-child(4) {
-    height: 26px;
-    background: #efbd4f;
-}
-
-.screen-graph span:nth-child(5) {
-    height: 19px;
-}
-
-.laptop-bottom {
-    width: 202px;
-    height: 8px;
-    margin-left: -11px;
-    background: linear-gradient(#d5cbe5, #a99bbd);
-    border-radius: 2px 2px 10px 10px;
-}
-
-.scene-cap {
-    position: absolute;
-    width: 75px;
-    height: 55px;
-    top: 8px;
-    right: 9%;
-    z-index: 5;
-    transform: rotate(8deg);
-}
-
-.cap-diamond {
-    position: absolute;
-    width: 75px;
-    height: 31px;
-    background: #7045b9;
-    clip-path: polygon(
-        50% 0,
-        100% 45%,
-        50% 100%,
-        0 45%
-    );
-}
-
-.cap-body {
-    position: absolute;
-    top: 21px;
-    left: 18px;
-    width: 40px;
-    height: 22px;
-    background: #906dcc;
-    border-radius: 0 0 15px 15px;
-}
-
-.cap-hanging {
-    position: absolute;
-    right: 5px;
-    top: 14px;
-    width: 3px;
-    height: 36px;
-    background: #e7b342;
-}
-
-.scene-star {
-    position: absolute;
-    width: 9px;
-    height: 9px;
-    background: #efbd50;
-    transform: rotate(45deg);
-    border-radius: 2px;
-}
-
-.star-one {
-    top: 25px;
-    left: 18%;
-}
-
-.star-two {
-    top: 65px;
-    right: 25%;
-    width: 7px;
-    height: 7px;
-    background: #9c7bd3;
-}
-
-.star-three {
-    top: 10px;
-    left: 48%;
-    width: 6px;
-    height: 6px;
-}
-
-
-.login-intro {
-    margin-bottom: 16px;
-    padding: 0 4px;
-}
-
-.login-subtitle {
-    color: #7040b4;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.7px;
-    margin-bottom: 8px;
-}
-
-.login-intro p {
-    color: #686078;
-    font-size: 12px;
-    line-height: 1.6;
-    margin: 0;
-}
-
-
-.st-key-login-card {
-    background: #ffffff !important;
-    border: 1px solid #ded0f0 !important;
-    border-radius: 16px !important;
-    overflow: hidden !important;
-    padding: 0 19px 19px !important;
-    box-shadow: 0 12px 30px rgba(75, 40, 120, 0.12) !important;
-}
-
-.login-card-heading {
-    background: linear-gradient(
-        110deg,
-        #552bb5 0%,
-        #7440d0 50%,
-        #9256e9 100%
-    );
-    color: #ffffff;
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-align: center;
-    padding: 18px 10px;
-    margin: 0 -19px 20px;
-    border-radius: 15px 15px 0 0;
-}
-
-
-.st-key-login-card .stTextInput label {
-    color: #392b4d !important;
-    font-size: 12px !important;
-    font-weight: 600 !important;
-}
-
-.st-key-login-card .stTextInput input {
-    min-height: 45px !important;
-    background: #faf8fd !important;
-    color: #302344 !important;
-    border: 1px solid #d9cce9 !important;
-    border-radius: 7px !important;
-    font-size: 12px !important;
-}
-
-.st-key-login-card .stTextInput input::placeholder {
-    color: #898197 !important;
-    opacity: 1 !important;
-    -webkit-text-fill-color: #898197 !important;
-}
-
-.st-key-login-card .stTextInput input:focus {
-    border-color: #7949c5 !important;
-    box-shadow: 0 0 0 2px rgba(121, 73, 197, 0.13) !important;
-}
-
-.st-key-login-card .stCheckbox label {
-    color: #6f657d !important;
-    font-size: 11px !important;
-}
-
-
-.st-key-login-card .stFormSubmitButton button {
-    min-height: 47px !important;
-    background: linear-gradient(
-        100deg,
-        #552bb5,
-        #7440d0,
-        #9256e9
-    ) !important;
-    color: #ffffff !important;
-    border: none !important;
-    border-radius: 7px !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    transition: all 0.25s ease;
-}
-
-.st-key-login-card .stFormSubmitButton button:hover {
-    background: linear-gradient(
-        100deg,
-        #48219f,
-        #6331bd,
-        #7d43d6
-    ) !important;
-    box-shadow: 0 8px 20px rgba(85, 43, 181, 0.25);
-    transform: translateY(-1px);
-}
-
-
-.login-security {
-    color: #625873;
-    font-size: 10px;
-    font-weight: 500;
-    text-align: center;
-    margin-top: 16px;
-}
-
-.login-footer {
-    display: flex;
+/* Hide the tall decorative panel to keep login non-scrollable */
+.login-visual { display:none !important; 
+    margin-top: 18px;
+    min-height: 210px;
+    border-radius: 20px;
+    border: 1px solid #DCE8F3;
+    background:
+        radial-gradient(420px 180px at 20% 15%, rgba(90,155,213,.18), transparent 60%),
+        radial-gradient(280px 160px at 85% 25%, rgba(191,216,238,.45), transparent 60%),
+        linear-gradient(180deg, #F8FBFE 0%, #EEF5FB 100%);
+    padding: 22px;
+    display: flex !important;
     flex-direction: column;
-    gap: 5px;
+    justify-content: space-between;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+}
+.login-visual-badge{
+    display:inline-flex; align-self:flex-start;
+    padding:8px 12px; border-radius:999px;
+    background:#FFFFFF; border:1px solid #DCE8F3;
+    color:#2F6FAF; font-size:11px; font-weight:800; letter-spacing:.8px; text-transform:uppercase;
+}
+.login-visual-grid{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:10px; margin-top:24px; }
+.login-visual-stat{
+    background:rgba(255,255,255,.86); border:1px solid #DCE8F3; border-radius:14px; padding:14px 12px;
+}
+.login-visual-stat strong{ display:block; color:#1F2D3D; font-size:13px; font-weight:800; margin-bottom:4px; }
+.login-visual-stat span{ display:block; color:#5E7185; font-size:11px; line-height:1.5; }
+
+/* Right login card */
+.login-form-panel{ padding: 0 4px; }
+.st-key-login-card {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE8F3 !important;
+    border-radius: 20px !important;
+    padding: 0 28px 24px !important;
+    box-shadow: 0 10px 30px -14px rgba(31, 58, 95, 0.10) !important;
+    overflow: hidden !important;
+}
+.login-card-heading {
+    margin: 0 -28px 22px !important;
+    padding: 18px 16px !important;
+    background: #EDF4FB !important;
+    border-bottom: 1px solid #D7E5F2;
+    color: #16283A !important; -webkit-text-fill-color:#16283A !important;
+    font-family: 'Plus Jakarta Sans','Inter',sans-serif !important;
+    font-size: 20px !important; font-weight: 800 !important;
+    letter-spacing: 2.5px !important; text-align: center !important;
+}
+.login-intro { margin-bottom: 16px; padding: 0; }
+.login-subtitle {
+    display:block !important;
+    color: #2F6FAF !important; -webkit-text-fill-color:#2F6FAF !important;
+    font-size: 12px !important; font-weight: 800 !important;
+    letter-spacing: 1.8px !important; text-transform: uppercase !important;
+    margin-bottom: 8px !important;
+}
+.login-intro p { color:#4F6478 !important; -webkit-text-fill-color:#4F6478 !important; font-size:13px; margin:0; }
+
+body:has(.st-key-login-shell) [data-testid="stTextInput"] { margin-bottom: 2px; }
+body:has(.st-key-login-shell) [data-testid="stTextInput"] label,
+body:has(.st-key-login-shell) [data-testid="stTextInput"] label p,
+body:has(.st-key-login-shell) [data-testid="stTextInput"] label span {
+    color: #16283A !important; -webkit-text-fill-color:#16283A !important;
+    font-size: 13px !important; font-weight: 600 !important;
+}
+body:has(.st-key-login-shell) [data-testid="stTextInput"] input {
+    min-height: 48px !important; height: 48px !important;
+    border-radius: 12px !important;
+    border: 1px solid #C9D9EA !important;
+    background: #F8FBFE !important;
+    color: #1F2D3D !important; -webkit-text-fill-color:#1F2D3D !important;
+    font-size: 14px !important;
+    box-shadow: none !important;
+}
+body:has(.st-key-login-shell) [data-testid="stTextInput"] input::placeholder {
+    color: #6F869B !important; -webkit-text-fill-color:#6F869B !important; opacity: 1 !important;
+}
+body:has(.st-key-login-shell) [data-testid="stTextInput"] input:focus {
+    border-color: #7FB0DE !important;
+    box-shadow: 0 0 0 4px rgba(59,130,196,.12) !important;
+    background: #FFFFFF !important;
+}
+/* password eye icon */
+body:has(.st-key-login-shell) [data-testid="stTextInput"] button {
+    color: #5E7185 !important;
+}
+
+body:has(.st-key-login-shell) .st-key-login-btn { margin-top: 8px; }
+body:has(.st-key-login-shell) .st-key-login-btn button,
+body:has(.st-key-login-shell) .st-key-login-btn button[kind="primary"],
+body:has(.st-key-login-shell) .st-key-login-btn button[kind="secondary"] {
+    width: 100% !important;
+    min-height: 50px !important; height: 50px !important;
+    border: none !important; border-radius: 12px !important;
+    background: #3B82C4 !important;
+    color: #FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+    font-size: 14px !important; font-weight: 700 !important;
+    letter-spacing: 1.4px !important;
+    box-shadow: 0 10px 22px -10px rgba(59,130,196,.35) !important;
+}
+body:has(.st-key-login-shell) .st-key-login-btn button:hover {
+    background: #2F6FAF !important;
+    color: #FFFFFF !important;
+}
+body:has(.st-key-login-shell) .st-key-login-btn button p,
+body:has(.st-key-login-shell) .st-key-login-btn button span,
+body:has(.st-key-login-shell) .st-key-login-btn button div {
+    color: #FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+.login-caption, .login-footer {
+    margin-top: 14px;
     text-align: center;
-    margin-top: 19px;
-    color: #655873;
-    font-size: 10px;
+    color: #6F869B !important;
+    -webkit-text-fill-color: #6F869B !important;
+    font-size: 11px !important;
+    font-weight: 500;
     line-height: 1.7;
 }
 
-.login-footer strong {
-    color: #493260;
-    font-weight: 700;
-    letter-spacing: 0.6px;
+.login-security {
+    margin-top: 12px;
+    text-align: center;
+    color: #6F869B !important;
+    -webkit-text-fill-color: #6F869B !important;
+    font-size: 11px !important;
+    font-weight: 500;
+    line-height: 1.6;
 }
 
+/* alerts on login */
+body:has(.st-key-login-shell) [data-testid="stAlert"] { margin-top: 8px; border-radius: 10px !important; }
 
-@media (max-height: 750px) {
-
-    .block-container {
-        padding-top: 8px !important;
-        padding-bottom: 8px !important;
-    }
-
-    .st-key-login-shell {
-        padding: 17px !important;
-    }
-
-    .st-key-login-shell div[data-testid="stImage"] img {
-        height: 75px !important;
-    }
-
-    .brand-heading h1 {
-        font-size: 27px !important;
-    }
-
-    .brand-heading p {
-        font-size: 10px !important;
-    }
-
-    .education-scene {
-        height: 155px !important;
-    }
-
-    .login-card-heading {
-        padding: 14px !important;
-    }
-
-    .st-key-login-card .stTextInput input {
-        min-height: 40px !important;
-    }
-
-    .st-key-login-card .stFormSubmitButton button {
-        min-height: 42px !important;
-    }
-}
+/* safety: never let login text go transparent */
+body:has(.st-key-login-shell) .st-key-login-shell h1,
+body:has(.st-key-login-shell) .st-key-login-shell h2,
+body:has(.st-key-login-shell) .st-key-login-shell p,
+body:has(.st-key-login-shell) .st-key-login-shell span,
+body:has(.st-key-login-shell) .st-key-login-shell label,
+body:has(.st-key-login-shell) .st-key-login-shell div.stMarkdown { opacity: 1 !important; }
 
 @media (max-width: 900px) {
-
-    .block-container {
-        padding: 16px !important;
-    }
-
-    .st-key-login-shell {
-        padding: 18px !important;
-    }
-
-    .brand-heading h1 {
-        font-size: 27px !important;
-    }
+    body:has(.st-key-login-shell) .block-container { height: auto !important; min-height: 100vh !important; overflow: auto !important; padding: 16px !important; }
+    body:has(.st-key-login-shell) .stAppViewContainer, body:has(.st-key-login-shell) .main { height: auto !important; overflow: auto !important; }
+    body:has(.st-key-login-shell) .st-key-login-shell { padding: 22px 18px !important; }
+    .brand-heading h1 { font-size: 30px !important; }
+}
+@media (max-height: 760px) {
+    body:has(.st-key-login-shell) .block-container { padding: 10px 20px !important; }
+    body:has(.st-key-login-shell) .st-key-login-shell { padding: 20px 24px !important; }
+    .st-key-login-shell div[data-testid="stImage"] img { max-height: 72px !important; width: 140px !important; }
+    .brand-heading h1 { font-size: 32px !important; margin-bottom: 10px !important; }
+    .brand-heading p { font-size: 13px; line-height: 1.6; }
+    .brand-tags { margin-top: 14px; }
+    .login-card-heading { padding: 14px 16px !important; margin-bottom: 16px !important; }
+    .login-intro { margin-bottom: 10px; }
+    body:has(.st-key-login-shell) [data-testid="stTextInput"] input { min-height: 44px !important; height:44px !important; }
+    body:has(.st-key-login-shell) .st-key-login-btn button { min-height: 46px !important; height:46px !important; }
 }
 
-@media (max-width: 700px) {
-
-    .block-container {
-        min-height: auto !important;
-        padding: 12px !important;
-    }
-
-    .st-key-login-shell {
-        padding: 14px !important;
-    }
-
-    .brand-heading h1 {
-        font-size: 25px !important;
-    }
-
-    .education-scene {
-        height: 160px !important;
-    }
-
-    .login-card-heading {
-        font-size: 18px;
-    }
+/* Login visibility hardening */
+body:has(.st-key-login-shell),
+body:has(.st-key-login-shell) .st-key-login-shell,
+body:has(.st-key-login-shell) .st-key-login-shell * {
+    -webkit-font-smoothing: antialiased;
+}
+body:has(.st-key-login-shell) .login-subtitle,
+body:has(.st-key-login-shell) [data-testid="stMarkdownContainer"] .login-subtitle {
+    color: #2F6FAF !important;
+    -webkit-text-fill-color: #2F6FAF !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+body:has(.st-key-login-shell) .brand-heading h1 {
+    color: #16283A !important;
+    -webkit-text-fill-color: #16283A !important;
+    opacity: 1 !important;
+}
+body:has(.st-key-login-shell) .brand-heading p,
+body:has(.st-key-login-shell) .brand-pill,
+body:has(.st-key-login-shell) .brand-tags span,
+body:has(.st-key-login-shell) .login-caption,
+body:has(.st-key-login-shell) .login-footer {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+body:has(.st-key-login-shell) .login-card-heading {
+    color: #16283A !important;
+    -webkit-text-fill-color: #16283A !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+body:has(.st-key-login-shell) [data-testid="stTextInput"] label p,
+body:has(.st-key-login-shell) [data-testid="stTextInput"] label span,
+body:has(.st-key-login-shell) [data-testid="stTextInput"] label {
+    color: #16283A !important;
+    -webkit-text-fill-color: #16283A !important;
+    opacity: 1 !important;
+}
+body:has(.st-key-login-shell) [data-testid="stTextInput"] input {
+    color: #1F2D3D !important;
+    -webkit-text-fill-color: #1F2D3D !important;
+    opacity: 1 !important;
+}
+body:has(.st-key-login-shell) [data-testid="stTextInput"] input::placeholder {
+    color: #6F869B !important;
+    -webkit-text-fill-color: #6F869B !important;
+    opacity: 1 !important;
+}
+body:has(.st-key-login-shell) .st-key-login-btn button,
+body:has(.st-key-login-shell) .st-key-login-btn button * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    opacity: 1 !important;
 }
 
-
-.st-key-login-card [data-testid="stTextInputRootElement"]
-    button[aria-label="Show password"],
-.st-key-login-card [data-testid="stTextInputRootElement"]
-    button[aria-label="Hide password"] {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    padding: 0 4px !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    color: #7a5ba8 !important;
-    cursor: pointer;
+body:has(.st-key-login-shell) .login-footer,
+body:has(.st-key-login-shell) .login-caption {
+    color: #3E5A73 !important;
+    -webkit-text-fill-color: #3E5A73 !important;
+    font-size: 14px !important;
+    opacity: 1 !important;
 }
 
-.st-key-login-card [data-testid="stTextInputRootElement"]
-    button[aria-label="Show password"]:hover,
-.st-key-login-card [data-testid="stTextInputRootElement"]
-    button[aria-label="Hide password"]:hover {
-    color: #5b2e9b !important;
+/* Login button - explicit styling */
+body:has(.st-key-login-shell) .st-key-login-btn button,
+body:has(.st-key-login-shell) [data-testid="stFormSubmitButton"] button,
+body:has(.st-key-login-shell) form button[kind="secondaryFormSubmit"],
+body:has(.st-key-login-shell) form button {
+    background: #3B82C4 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: 1px solid #3B82C4 !important;
+    border-radius: 12px !important;
+    min-height: 48px !important;
+    font-weight: 700 !important;
+}
+body:has(.st-key-login-shell) .st-key-login-btn button:hover,
+body:has(.st-key-login-shell) [data-testid="stFormSubmitButton"] button:hover,
+body:has(.st-key-login-shell) form button[kind="secondaryFormSubmit"]:hover,
+body:has(.st-key-login-shell) form button:hover {
+    background: #2F6FAF !important;
+    border-color: #2F6FAF !important;
+    color: #FFFFFF !important;
+}
+body:has(.st-key-login-shell) [data-testid="stFormSubmitButton"] button p,
+body:has(.st-key-login-shell) [data-testid="stFormSubmitButton"] button span,
+body:has(.st-key-login-shell) [data-testid="stFormSubmitButton"] button div {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
 }
 
-.st-key-login-card [data-testid="stTextInputRootElement"]
-    button[aria-label="Show password"] [data-testid="stIconMaterial"],
-.st-key-login-card [data-testid="stTextInputRootElement"]
-    button[aria-label="Hide password"] [data-testid="stIconMaterial"] {
-    font-size: 18px !important;
-}
-
-.st-key-login-card input[type="password"] {
-    padding-right: 14px !important;
-}
-
-.st-key-login-card input[type="password"]::-ms-reveal,
-.st-key-login-card input[type="password"]::-ms-clear {
+/* Hide browser/Streamlit duplicate password reveal icon (keep one control) */
+body:has(.st-key-login-shell) input[type="password"]::-ms-reveal,
+body:has(.st-key-login-shell) input[type="password"]::-ms-clear {
     display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+body:has(.st-key-login-shell) input[type="password"]::-webkit-credentials-auto-fill-button,
+body:has(.st-key-login-shell) input[type="password"]::-webkit-textfield-decoration-container {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+/* Keep Streamlit's own toggle usable */
+body:has(.st-key-login-shell) [data-testid="stTextInput"] button {
+    visibility: visible !important;
+    pointer-events: auto !important;
 }

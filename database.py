@@ -12,6 +12,10 @@ from datetime import datetime
 from pathlib import Path
 
 
+# ==================================================
+# DATABASE LOCATION
+# ==================================================
+
 BASE_DIR = Path(__file__).resolve().parent
 
 DB_PATH = Path(
@@ -20,6 +24,16 @@ DB_PATH = Path(
         str(BASE_DIR / "student_hub.db")
     )
 ).expanduser()
+
+# Relative override paths are anchored to the project folder so every module
+# resolves the same file regardless of the process working directory.
+if not DB_PATH.is_absolute():
+    DB_PATH = (BASE_DIR / DB_PATH).resolve()
+
+# NOTE: On Streamlit Community Cloud the container filesystem is ephemeral.
+# This SQLite file is recreated on each restart, so it is suitable for local
+# development and demos only. Production cloud storage needs a database
+# service (for example PostgreSQL); no migration is performed here.
 
 
 DEFAULT_EXAMS = [
@@ -30,16 +44,28 @@ DEFAULT_EXAMS = [
 ]
 
 
-def get_connection():
+# ==================================================
+# DATABASE CONNECTION
+# ==================================================
 
-    conn = sqlite3.connect(DB_PATH)
+def get_connection():
+    """Return the one connection configuration used by every module."""
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+    conn = sqlite3.connect(DB_PATH, timeout=30)
 
     conn.row_factory = sqlite3.Row
 
     conn.execute("PRAGMA foreign_keys = ON")
 
+    conn.execute("PRAGMA busy_timeout = 30000")
+
     return conn
 
+
+# ==================================================
+# MIGRATE ROLL NUMBER UNIQUENESS
+# ==================================================
 
 STUDENT_COLUMNS = [
     "id",
@@ -142,6 +168,7 @@ def migrate_student_roll_numbers():
         has_class_unique = ["class_id", "admission_no"] in unique_indexes
         has_global_unique = ["admission_no"] in unique_indexes
 
+        # Already migrated: composite unique exists and no global unique.
         if has_class_unique and not has_global_unique:
             return
 
@@ -208,10 +235,9 @@ def migrate_student_roll_numbers():
                 "duplicates and run the app again."
             )
 
-        backup_path = _backup_before_migration()
+        _backup_before_migration()
 
-        print(f"Database backup created: {backup_path}")
-
+        # Foreign keys must be disabled before the table swap.
         conn.execute("PRAGMA foreign_keys = OFF")
 
         try:
@@ -297,6 +323,7 @@ def migrate_student_roll_numbers():
                     f"{old_count} source rows, {new_count} copied rows."
                 )
 
+            # Replace the old table, keeping copied IDs intact.
             conn.execute("DROP TABLE students")
 
             conn.execute("""
@@ -326,14 +353,14 @@ def migrate_student_roll_numbers():
 
             conn.execute("PRAGMA foreign_keys = ON")
 
-        print(
-            "Student roll numbers are now unique within each class."
-        )
-
     finally:
 
         conn.close()
 
+
+# ==================================================
+# CREATE TABLES
+# ==================================================
 
 def create_tables():
 
@@ -343,6 +370,9 @@ def create_tables():
 
         cursor = conn.cursor()
 
+        # ------------------------------------------
+        # TEACHER LOGIN TABLE
+        # ------------------------------------------
 
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS users (
@@ -357,6 +387,9 @@ def create_tables():
             )
         """)
 
+        # ------------------------------------------
+        # CLASSES TABLE
+        # ------------------------------------------
 
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS classes (
@@ -367,6 +400,9 @@ def create_tables():
             )
         """)
 
+        # ------------------------------------------
+        # STUDENTS TABLE
+        # ------------------------------------------
 
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS students (
@@ -400,6 +436,9 @@ def create_tables():
             )
         """)
 
+        # ------------------------------------------
+        # SUBJECTS TABLE
+        # ------------------------------------------
 
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS subjects (
@@ -419,6 +458,9 @@ def create_tables():
             )
         """)
 
+        # ------------------------------------------
+        # MARKS TABLE
+        # ------------------------------------------
 
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS marks (
@@ -451,6 +493,9 @@ def create_tables():
             )
         """)
 
+        # ------------------------------------------
+        # INSERT CLASSES 1 TO 10
+        # ------------------------------------------
 
         for number in range(1, 11):
 
@@ -461,6 +506,9 @@ def create_tables():
 
         conn.commit()
 
+        # ------------------------------------------
+        # CLASS-WISE SUBJECTS
+        # ------------------------------------------
 
         subject_structure = {
 
@@ -578,9 +626,15 @@ def create_tables():
 
         conn.close()
 
+    # ------------------------------------------
+    # MIGRATE OLD STUDENT TABLE IF NECESSARY
+    # ------------------------------------------
 
     migrate_student_roll_numbers()
 
+    # ------------------------------------------
+    # CREATE INDEXES AFTER MIGRATION
+    # ------------------------------------------
 
     conn = get_connection()
 
@@ -606,12 +660,22 @@ def create_tables():
             ON marks(exam_name, academic_year)
         """)
 
+        violations = conn.execute("PRAGMA foreign_key_check").fetchall()
+        if violations:
+            raise RuntimeError(
+                "Database foreign key check failed. No records were changed."
+            )
+
         conn.commit()
 
     finally:
 
         conn.close()
 
+
+# ==================================================
+# CLASS HELPERS
+# ==================================================
 
 def get_classes():
 
@@ -655,6 +719,10 @@ def get_class_options():
     }
 
 
+# ==================================================
+# SUBJECT HELPERS
+# ==================================================
+
 def get_subjects(class_id):
 
     conn = get_connection()
@@ -697,6 +765,10 @@ def get_subject_by_id(subject_id):
 
         conn.close()
 
+
+# ==================================================
+# RUN DATABASE SETUP
+# ==================================================
 
 if __name__ == "__main__":
 

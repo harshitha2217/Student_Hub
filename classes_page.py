@@ -22,7 +22,6 @@ from database import get_classes
 from ui import (
     empty_state,
     flash,
-    metric_card,
     page_header,
     render_html,
     section_heading,
@@ -51,19 +50,6 @@ def show_classes_page() -> None:
 
     overview = get_class_overview()
     class_options = {row["class_name"]: row["id"] for row in classes}
-
-    total_subjects = sum(row["subjects"] for row in overview)
-    total_students = sum(row["students"] for row in overview)
-
-    metric_cols = st.columns(3)
-    cards = [
-        ("Classes", str(len(classes)), "Class 1 through Class 10", "purple"),
-        ("Subjects", str(total_subjects), "Across all classes", "green"),
-        ("Students", str(total_students), "All student records", "amber"),
-    ]
-    for column, card in zip(metric_cols, cards):
-        with column:
-            render_html(metric_card(*card))
 
     section_heading(
         "CLASS OVERVIEW",
@@ -105,22 +91,14 @@ def show_classes_page() -> None:
         key="classes_selected_class",
     )
     class_id = class_options[selected_class]
-    detail = get_class_detail(class_id)
-
-    detail_cols = st.columns(3)
-    detail_cards = [
-        ("Students", str(detail["students"]), "Enrolled in this class", "purple"),
-        ("Subjects", str(detail["subjects"]), "Configured for this class", "green"),
-        ("Marks recorded", str(detail["marks_count"]), "Assessment entries", "amber"),
-    ]
-    for column, card in zip(detail_cols, detail_cards):
-        with column:
-            render_html(metric_card(*card))
 
     subject_tab, add_tab, edit_tab = st.tabs(
         ["Subjects", "Add Subject", "Edit / Delete Subject"]
     )
 
+    # ------------------------------------------------------------------
+    # Subject list
+    # ------------------------------------------------------------------
     with subject_tab:
         subject_rows = get_subject_rows(class_id)
 
@@ -131,8 +109,6 @@ def show_classes_page() -> None:
                     {
                         "Subject": row["subject_name"],
                         "Maximum Marks": row["max_marks"],
-                        "Students Assessed": row["students_count"],
-                        "Marks Records": row["marks_count"],
                     }
                     for row in subject_rows
                 ]
@@ -147,21 +123,9 @@ def show_classes_page() -> None:
                     "Maximum Marks": st.column_config.NumberColumn(
                         "Maximum Marks", width="small"
                     ),
-                    "Students Assessed": st.column_config.NumberColumn(
-                        "Students Assessed", width="small"
-                    ),
-                    "Marks Records": st.column_config.NumberColumn(
-                        "Marks Records", width="small"
-                    ),
                 },
             )
-            st.download_button(
-                f"Download {selected_class} subjects (CSV)",
-                data=subject_df.to_csv(index=False).encode("utf-8"),
-                file_name=f"{selected_class.lower().replace(' ', '_')}_subjects.csv",
-                mime="text/csv",
-                key="download_subjects",
-            )
+
         else:
             empty_state(
                 "📚",
@@ -169,6 +133,9 @@ def show_classes_page() -> None:
                 "Add a subject using the Add Subject tab.",
             )
 
+    # ------------------------------------------------------------------
+    # Add subject
+    # ------------------------------------------------------------------
     with add_tab:
         section_heading(
             "CURRICULUM",
@@ -208,6 +175,9 @@ def show_classes_page() -> None:
                 else:
                     st.error(message)
 
+    # ------------------------------------------------------------------
+    # Edit / delete subject
+    # ------------------------------------------------------------------
     with edit_tab:
         subject_rows = get_subject_rows(class_id)
 

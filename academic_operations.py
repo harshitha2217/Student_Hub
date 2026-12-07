@@ -19,6 +19,10 @@ from utils import (
 )
 
 
+# ---------------------------------------------------------------------------
+# Options and lookups
+# ---------------------------------------------------------------------------
+
 def get_exam_options():
     conn = get_connection()
     try:
@@ -109,6 +113,10 @@ def get_marks_map(student_id, exam_name, academic_year) -> dict[int, float]:
     finally:
         conn.close()
 
+
+# ---------------------------------------------------------------------------
+# Marks entry
+# ---------------------------------------------------------------------------
 
 def save_marks(
     student_id,
@@ -256,6 +264,10 @@ def clear_exam_marks(student_id, exam_name, academic_year) -> tuple[bool, str]:
         conn.close()
 
 
+# ---------------------------------------------------------------------------
+# Reports
+# ---------------------------------------------------------------------------
+
 def get_class_performance(class_id, section=None, exam_name=None, academic_year=None):
     """Per-student totals for one exam, ranked highest percentage first."""
     where = ["s.class_id = ?"]
@@ -358,9 +370,18 @@ def get_student_report(student_id, exam_name, academic_year):
                AND m.exam_name = ?
                AND m.academic_year = ?
             WHERE sub.class_id = ?
-            ORDER BY sub.id
+               OR m.id IS NOT NULL
+            ORDER BY
+                CASE WHEN sub.class_id = ? THEN 0 ELSE 1 END,
+                sub.id
             """,
-            (student_id, exam_name, academic_year, student["class_id"]),
+            (
+                student_id,
+                exam_name,
+                academic_year,
+                student["class_id"],
+                student["class_id"],
+            ),
         ).fetchall()
     finally:
         conn.close()
@@ -402,6 +423,8 @@ def get_student_report(student_id, exam_name, academic_year):
         if row["id"] == student_id:
             rank = row["rank"]
             break
+
+
 
     return {
         "student": dict(student),

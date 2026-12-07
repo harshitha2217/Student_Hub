@@ -30,30 +30,6 @@ from ui import (
 )
 
 
-def _insight_bar(stats: dict, classes_assessed: int) -> None:
-    render_html(
-        f"""
-        <div class="sh-insight-bar">
-            <div class="sh-insight">
-                <span>Pass rate</span>
-                <strong>{stats['pass_rate']:.0f}%</strong>
-                <small>Assessed students scoring 40% or above</small>
-            </div>
-            <div class="sh-insight">
-                <span>Students below 60%</span>
-                <strong>{stats['at_risk']}</strong>
-                <small>Students who may need academic support</small>
-            </div>
-            <div class="sh-insight">
-                <span>Classes assessed</span>
-                <strong>{classes_assessed}</strong>
-                <small>Classes with at least one recorded mark</small>
-            </div>
-        </div>
-        """
-    )
-
-
 def _support_table(student_averages) -> None:
     low_students = [
         row for row in student_averages if (row["percentage"] or 0) < 60
@@ -91,6 +67,104 @@ def _support_table(student_averages) -> None:
     )
 
 
+def _initials(name: str) -> str:
+    parts = [part for part in str(name or "").replace(".", " ").split() if part]
+    return ("".join(part[0] for part in parts[:2]) or "SH").upper()
+
+
+def _all_class_toppers() -> None:
+    """Show the highest-scoring student from every class in one view."""
+    rows = get_student_averages()
+    toppers: dict[str, object] = {}
+    for row in rows:
+        toppers.setdefault(row["class_name"], row)
+
+    if not toppers:
+        st.info("Toppers will appear once marks are recorded for your classes.")
+        return
+
+    ordered = sorted(
+        toppers.items(),
+        key=lambda item: float(item[1]["percentage"] or 0),
+        reverse=True,
+    )
+
+    body = "".join(
+        "<tr>"
+        f"<td>{rank}</td>"
+        f"<td>{html.escape(str(class_name))}</td>"
+        f"<td>{html.escape(str(row['roll_number']))}</td>"
+        f"<td>{html.escape(str(row['student_name']))}</td>"
+        f"<td><span class=\"sh-score-pill\">{float(row['percentage'] or 0):.1f}%</span></td>"
+        "</tr>"
+        for rank, (class_name, row) in enumerate(ordered, start=1)
+    )
+
+    render_html(
+        f"""
+        <div class="sh-support-panel">
+            <table class="sh-support-table sh-academic-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Class</th>
+                        <th>Roll No.</th>
+                        <th>Student Name</th>
+                        <th>Average</th>
+                    </tr>
+                </thead>
+                <tbody>{body}</tbody>
+            </table>
+        </div>
+        """
+    )
+
+
+def _all_class_support() -> None:
+    """Show every assessed student below 60%, across all classes."""
+    rows = [
+        row
+        for row in get_student_averages()
+        if (row["percentage"] or 0) < 60
+    ]
+
+    if not rows:
+        st.success(
+            "No assessed student currently falls below 60% across any class."
+        )
+        return
+
+    body = "".join(
+        f"""
+        <tr>
+            <td><span class="sh-class-pill">{html.escape(str(row['class_name']))}</span></td>
+            <td>{html.escape(str(row['roll_number']))}</td>
+            <td><strong>{html.escape(str(row['student_name']))}</strong></td>
+            <td><span class="sh-support-score">{float(row['percentage'] or 0):.1f}%</span></td>
+        </tr>
+        """
+        for row in rows
+    )
+
+    render_html(
+        f"""
+        <div class="sh-support-panel">
+            <table class="sh-support-table">
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Roll</th>
+                        <th>Student</th>
+                        <th>Average</th>
+                    </tr>
+                </thead>
+                <tbody>{body}</tbody>
+            </table>
+        </div>
+        """
+    )
+
+
 def show_dashboard(teacher_email: str) -> None:
     classes = get_classes()
     class_options = {"All Classes": None}
@@ -119,154 +193,118 @@ def show_dashboard(teacher_email: str) -> None:
         stats = get_dashboard_stats(selected_class_id)
         student_averages = get_student_averages(selected_class_id)
 
-        with note_col:
-            render_html(
-                f"""
-                <div class="sh-filter-note">
-                    Showing <strong>{html.escape(selected_class)}</strong>
-                    · {stats['total_students']} students
-                    · {stats['marks_recorded']} recorded marks
-                </div>
-                """
-            )
-
-    card_cols = st.columns(4, gap="medium")
+            # class note removed
+    card_cols = st.columns(3, gap="medium")
     cards = [
         (
             "Total students",
             str(stats["total_students"]),
-            f"{stats['assessed']} assessed · {stats['without_marks']} awaiting marks",
-            "purple",
+            # f"{stats['assessed']} assessed · {stats['without_marks']} awaiting marks",
+            # "purple",
         ),
         (
             "Classes",
             str(len(classes)),
-            f"Class 1 through Class {classes[-1]['class_name'].split()[-1]}",
-            "purple",
+            # f"Class 1 through Class {classes[-1]['class_name'].split()[-1]}",
+            # "purple",
         ),
         (
             "Subjects",
             str(stats["total_subjects"]),
-            "Active subjects in this view",
-            "purple",
-        ),
-        (
-            "Overall average",
-            f"{stats['average']:.1f}%",
-            f"From {stats['marks_recorded']} recorded marks",
-            "green",
+            # "purple",
         ),
     ]
     for column, card in zip(card_cols, cards):
         with column:
             render_html(metric_card(*card))
 
-    _insight_bar(stats, len(get_class_averages()))
 
-    section_heading(
-        "ACADEMIC PERFORMANCE",
-        "Subject performance",
-        "Average score by subject for the current selection.",
-    )
 
-    subject_data = get_subject_averages(selected_class_id)
-
-    academic_left, academic_right = st.columns([1.55, 1], gap="large")
-
-    with academic_left:
-        with st.container(border=True):
-            if subject_data:
-                subject_df = pd.DataFrame(
-                    [
-                        {
-                            "Subject": row["subject_name"],
-                            "Average (%)": round(row["average"] or 0, 1),
-                        }
-                        for row in subject_data
-                    ]
-                )
-                horizontal_bar_chart(
-                    subject_df,
-                    "Subject",
-                    "Average (%)",
-                    category_title="Subject",
-                    value_title="Average (%)",
-                    height=240,
-                )
-            else:
-                st.info("Subject performance will appear when marks are entered.")
-
-    with academic_right:
-        with st.container(border=True):
-            st.markdown("#### Top performer")
-            top = stats.get("top_performer")
-            if top:
-                render_html(
-                    f"""
-                    <div class="sh-top-performer">
-                        <span>HIGHEST AVERAGE</span>
-                        <strong>{html.escape(str(top['student_name']))}</strong>
-                        <small>
-                            Roll {html.escape(str(top['roll_number']))} ·
-                            {html.escape(str(top['class_name']))} ·
-                            {float(top['percentage'] or 0):.1f}%
-                        </small>
-                    </div>
-                    """
-                )
-            else:
-                st.info("Top performers will appear after marks entry.")
-
+    # ------------------------------------------------------------------
+    # School overview and student support
+    # ------------------------------------------------------------------
     section_heading(
         "SCHOOL OVERVIEW",
         "Class overview",
         "Enrolment and average performance across every class.",
     )
 
-    overview_left, overview_right = st.columns([1.35, 1], gap="large")
+    overview_rows = get_class_overview()
+    average_by_class = {
+        row["class_name"]: row["average"] for row in get_class_averages()
+    }
 
-    with overview_left:
-        overview_rows = get_class_overview()
-        average_by_class = {
-            row["class_name"]: row["average"] for row in get_class_averages()
-        }
-
-        overview_df = pd.DataFrame(
-            [
-                {
-                    "Class": row["class_name"],
-                    "Students": row["students"],
-                    "Subjects": row["subjects"],
-                    "Average (%)": (
-                        round(average_by_class.get(row["class_name"]), 1)
-                        if average_by_class.get(row["class_name"]) is not None
-                        else None
-                    ),
-                }
-                for row in overview_rows
-            ]
-        )
-
-        st.dataframe(
-            overview_df,
-            width="stretch",
-            hide_index=True,
-            height=min(390, 34 * len(overview_df) + 38),
-            row_height=34,
-            column_config={
-                "Students": st.column_config.NumberColumn("Students", width="small"),
-                "Subjects": st.column_config.NumberColumn("Subjects", width="small"),
-                "Average (%)": st.column_config.ProgressColumn(
-                    "Average (%)", min_value=0, max_value=100, format="%.1f%%"
+    overview_df = pd.DataFrame(
+        [
+            {
+                "Class": row["class_name"],
+                "Students": row["students"],
+                "Subjects": row["subjects"],
+                "Average (%)": (
+                    round(average_by_class.get(row["class_name"]), 1)
+                    if average_by_class.get(row["class_name"]) is not None
+                    else None
                 ),
-            },
-        )
-        st.caption(
-            "Class averages stay blank until marks are recorded for that class."
-        )
+            }
+            for row in overview_rows
+        ]
+    )
 
-    with overview_right:
-        with st.container(border=True):
-            st.markdown("#### Students needing support")
-            st.caption("Assessed students with an average below 60%.")
-            _support_table(student_averages)
+    st.dataframe(
+        overview_df,
+        width="stretch",
+        hide_index=True,
+        height=min(390, 34 * len(overview_df) + 38),
+        row_height=34,
+        column_config={
+            "Students": st.column_config.NumberColumn("Students", width="small"),
+            "Subjects": st.column_config.NumberColumn("Subjects", width="small"),
+            "Average (%)": st.column_config.ProgressColumn(
+                "Average (%)", min_value=0, max_value=100, format="%.1f%%"
+            ),
+        },
+    )
+    st.caption(
+        "Class averages stay blank until marks are recorded for that class."
+    )
+
+    # ------------------------------------------------------------------
+    # Whole-school quick actions
+    # ------------------------------------------------------------------
+    section_heading(
+        "WHOLE SCHOOL",
+        "Across all classes",
+        "Open a school-wide view of class toppers or students who need support.",
+    )
+
+    current_view = st.session_state.get("dash_all_view")
+    action_left, action_right = st.columns(2, gap="medium")
+
+    with action_left:
+        if st.button(
+            "Academic Excellence\nCelebrate student achievements.",
+            type="primary" if current_view == "toppers" else "secondary",
+            width="stretch",
+            key="dash_toppers_button",
+        ):
+            st.session_state["dash_all_view"] = (
+                None if current_view == "toppers" else "toppers"
+            )
+            st.rerun()
+
+    with action_right:
+        if st.button(
+            "Learning Support\nSupport learning at every level.",
+            type="primary" if current_view == "support" else "secondary",
+            width="stretch",
+            key="dash_support_button",
+        ):
+            st.session_state["dash_all_view"] = (
+                None if current_view == "support" else "support"
+            )
+            st.rerun()
+
+    if current_view == "toppers":
+        _all_class_toppers()
+    elif current_view == "support":
+        _all_class_support()

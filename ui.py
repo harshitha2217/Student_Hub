@@ -8,27 +8,28 @@ and purple-themed Altair charts.
 from __future__ import annotations
 
 import html
+import textwrap
 
 import altair as alt
 import pandas as pd
 import streamlit as st
 
-PURPLE = "#7C4DDB"
-PURPLE_DARK = "#4B2A86"
-PURPLE_MID = "#9B6BE8"
-PURPLE_LIGHT = "#EDE4FA"
-PURPLE_GRID = "#EEE8F6"
-TEXT_MUTED = "#6F657D"
-GREEN = "#2E9E7E"
-AMBER = "#E39B43"
-RED = "#D45C6A"
+PURPLE = "#4A90D9"
+PURPLE_DARK = "#245D96"
+PURPLE_MID = "#8CB9E8"
+PURPLE_LIGHT = "#EDF5FC"
+PURPLE_GRID = "#E3EDF7"
+TEXT_MUTED = "#5E7185"
+GREEN = "#4FA37A"
+AMBER = "#D4A24C"
+RED = "#D97A7A"
 
-GRADE_COLORS = ["#5B2E9B", "#7042B5", "#8754D8", "#A47AE8", "#C0A5E8", "#D9C7F2", "#E7D9F7"]
+GRADE_COLORS = ["#245D96", "#3B82C4", "#5A9BD5", "#8CB9E8", "#B7D6F2", "#D8EAF8", "#EEF5FB"]
 
 
 def render_html(content: str) -> None:
     """Render trusted HTML fragments produced by the UI helpers."""
-    st.html(content)
+    st.html(textwrap.dedent(content).strip())
 
 
 def section_heading(eyebrow: str, title: str, subtitle: str = "") -> None:
@@ -210,6 +211,10 @@ def grade_breakdown(
         f'<div class="sh-grade-breakdown">{"".join(items)}</div>'
     )
 
+
+# ---------------------------------------------------------------------------
+# Charts
+# ---------------------------------------------------------------------------
 
 def _empty_chart(message: str, height: int = 260) -> None:
     st.info(message)
