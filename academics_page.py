@@ -1,15 +1,3 @@
-"""
-academics_page.py
-=================
-Academic Performance workspace with two clear sections: Marks Entry and
-Generate Report.
-
-Marks are entered on one page using the class-wise subjects already stored in
-SQLite. The report section previews the selected exam and produces a single A4
-PDF report card. No class analytics, rankings or duplicate report downloads
-are calculated here.
-"""
-
 from __future__ import annotations
 
 import html

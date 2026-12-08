@@ -1,9 +1,3 @@
-"""
-academic_operations.py
-======================
-Marks entry, report cards, class performance and academic history.
-"""
-
 from __future__ import annotations
 
 import math

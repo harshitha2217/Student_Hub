@@ -1,14 +1,3 @@
-"""
-auth.py
-=======
-Teacher-only authentication and first-run teacher provisioning.
-
-Password storage uses PBKDF2-HMAC-SHA256 with a unique random salt per
-account, so existing teacher passwords remain valid. A teacher account can
-be created once from Streamlit Secrets; existing accounts are never changed
-during application startup.
-"""
-
 from __future__ import annotations
 
 import hashlib

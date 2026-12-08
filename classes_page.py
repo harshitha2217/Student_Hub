@@ -1,9 +1,3 @@
-"""
-classes_page.py
-===============
-Class management page, including class-wise subject administration.
-"""
-
 from __future__ import annotations
 
 import pandas as pd

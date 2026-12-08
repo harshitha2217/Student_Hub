@@ -1,13 +1,3 @@
-"""
-Student Hub — Student Management System
-=======================================
-Main Streamlit entry point: configuration, theme loading, teacher login,
-sidebar navigation and page routing.
-
-The signed-in shell and the sign-in experience each have a dedicated visual
-treatment across static/style.css and static/app.css.
-"""
-
 from __future__ import annotations
 
 import html

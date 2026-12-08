@@ -1,10 +1,3 @@
-"""
-utils.py
-========
-Small, dependency-light helpers shared across the application: age and grade
-calculation, academic-year defaults and input validation.
-"""
-
 from __future__ import annotations
 
 import re

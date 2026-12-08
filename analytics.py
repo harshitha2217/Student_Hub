@@ -1,9 +1,3 @@
-"""
-analytics.py
-============
-Read-only aggregate queries used by the dashboard and reports.
-"""
-
 from __future__ import annotations
 
 from database import get_connection

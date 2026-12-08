@@ -1,9 +1,3 @@
-
-"""
-Student Hub - Database Configuration
-SQLite database, tables, migration and reference helpers.
-"""
-
 from __future__ import annotations
 
 import os

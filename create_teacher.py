@@ -1,13 +1,3 @@
-"""
-create_teacher.py
-=================
-Create a teacher login from the terminal.
-
-Usage:
-    python create_teacher.py
-    python create_teacher.py --email teacher@school.com
-"""
-
 from __future__ import annotations
 
 import argparse

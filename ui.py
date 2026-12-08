@@ -1,10 +1,3 @@
-"""
-ui.py
-=====
-Reusable presentation helpers: banners, cards, empty states, flash messages
-and purple-themed Altair charts.
-"""
-
 from __future__ import annotations
 
 import html

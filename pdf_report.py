@@ -1,15 +1,3 @@
-"""
-pdf_report.py
-=============
-Individual report card and overall academic report PDFs built with ReportLab.
-
-The generator only reads existing records. Student details come from the
-``students`` / ``classes`` tables, exam marks come from
-``academic_operations.get_student_report`` and consolidated marks come from
-``academic_operations.get_student_overall_report``. Nothing is invented or
-written back to the database.
-"""
-
 from __future__ import annotations
 
 from datetime import date

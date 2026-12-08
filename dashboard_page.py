@@ -1,10 +1,3 @@
-"""
-dashboard_page.py
-=================
-School dashboard: summary cards, academic insights, class overview and a
-focused student-support list.
-"""
-
 from __future__ import annotations
 
 import html

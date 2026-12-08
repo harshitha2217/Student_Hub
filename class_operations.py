@@ -1,9 +1,3 @@
-"""
-class_operations.py
-===================
-Class overview and class-wise subject management operations.
-"""
-
 from __future__ import annotations
 
 import sqlite3

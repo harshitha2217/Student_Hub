@@ -1,12 +1,3 @@
-"""
-student_operations.py
-=====================
-Student CRUD operations and the Student Directory page.
-
-Roll number (`students.admission_no`) is unique within each class.
-The same roll number may be used by students in different classes.
-"""
-
 from __future__ import annotations
 
 import html
