@@ -1,9 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
-
-/* ==========================================
-   GLOBAL
-========================================== */
-
 * {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     box-sizing: border-box;
@@ -36,11 +31,6 @@ footer,
 [data-testid="stAppDeployButton"] {
     display: none !important;
 }
-
-/* ==========================================
-   LOGIN PAGE - COMPACT NUDE PROFESSIONAL
-========================================== */
-
 body:has(.st-key-login-shell) .stAppViewContainer,
 body:has(.st-key-login-shell) .main {
     height: 100vh !important;
@@ -91,8 +81,6 @@ body:has(.st-key-login-shell) .st-key-login-shell [data-testid="stHorizontalBloc
 body:has(.st-key-login-shell) .st-key-login-shell [data-testid="column"] {
     min-width: 0 !important;
 }
-
-/* Left brand panel */
 .login-brand-panel { padding: 4px 8px 4px 2px !important; }
 .logo-fallback {
     display: inline-flex;
@@ -142,8 +130,6 @@ body:has(.st-key-login-shell) .st-key-login-shell [data-testid="column"] {
     padding:8px 14px; border-radius:999px; background:#F3F8FC; border:1px solid #DCE8F3;
     color:#3E5A73 !important; -webkit-text-fill-color:#3E5A73 !important; font-size:12px; font-weight:600;
 }
-
-/* Hide the tall decorative panel to keep login non-scrollable */
 .login-visual { display:none !important; 
     margin-top: 18px;
     min-height: 210px;
@@ -171,8 +157,6 @@ body:has(.st-key-login-shell) .st-key-login-shell [data-testid="column"] {
 }
 .login-visual-stat strong{ display:block; color:#1F2D3D; font-size:13px; font-weight:800; margin-bottom:4px; }
 .login-visual-stat span{ display:block; color:#5E7185; font-size:11px; line-height:1.5; }
-
-/* Right login card */
 .login-form-panel{ padding: 0 4px; }
 .st-key-login-card {
     background: #FFFFFF !important;
@@ -226,7 +210,6 @@ body:has(.st-key-login-shell) [data-testid="stTextInput"] input:focus {
     box-shadow: 0 0 0 4px rgba(59,130,196,.12) !important;
     background: #FFFFFF !important;
 }
-/* password eye icon */
 body:has(.st-key-login-shell) [data-testid="stTextInput"] button {
     color: #5E7185 !important;
 }
@@ -274,11 +257,7 @@ body:has(.st-key-login-shell) .st-key-login-btn button div {
     font-weight: 500;
     line-height: 1.6;
 }
-
-/* alerts on login */
 body:has(.st-key-login-shell) [data-testid="stAlert"] { margin-top: 8px; border-radius: 10px !important; }
-
-/* safety: never let login text go transparent */
 body:has(.st-key-login-shell) .st-key-login-shell h1,
 body:has(.st-key-login-shell) .st-key-login-shell h2,
 body:has(.st-key-login-shell) .st-key-login-shell p,
@@ -304,8 +283,6 @@ body:has(.st-key-login-shell) .st-key-login-shell div.stMarkdown { opacity: 1 !i
     body:has(.st-key-login-shell) [data-testid="stTextInput"] input { min-height: 44px !important; height:44px !important; }
     body:has(.st-key-login-shell) .st-key-login-btn button { min-height: 46px !important; height:46px !important; }
 }
-
-/* Login visibility hardening */
 body:has(.st-key-login-shell),
 body:has(.st-key-login-shell) .st-key-login-shell,
 body:has(.st-key-login-shell) .st-key-login-shell * {
@@ -368,8 +345,6 @@ body:has(.st-key-login-shell) .login-caption {
     font-size: 14px !important;
     opacity: 1 !important;
 }
-
-/* Login button - explicit styling */
 body:has(.st-key-login-shell) .st-key-login-btn button,
 body:has(.st-key-login-shell) [data-testid="stFormSubmitButton"] button,
 body:has(.st-key-login-shell) form button[kind="secondaryFormSubmit"],
@@ -396,8 +371,6 @@ body:has(.st-key-login-shell) [data-testid="stFormSubmitButton"] button div {
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
 }
-
-/* Hide browser/Streamlit duplicate password reveal icon (keep one control) */
 body:has(.st-key-login-shell) input[type="password"]::-ms-reveal,
 body:has(.st-key-login-shell) input[type="password"]::-ms-clear {
     display: none !important;
@@ -409,7 +382,6 @@ body:has(.st-key-login-shell) input[type="password"]::-webkit-textfield-decorati
     visibility: hidden !important;
     pointer-events: none !important;
 }
-/* Keep Streamlit's own toggle usable */
 body:has(.st-key-login-shell) [data-testid="stTextInput"] button {
     visibility: visible !important;
     pointer-events: auto !important;

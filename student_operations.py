@@ -30,6 +30,7 @@ from ui import (
 from utils import (
     calculate_age,
     format_date,
+    title_case_name,
     valid_email,
     validate_person_name,
     validate_phone,
@@ -38,9 +39,6 @@ from utils import (
 GENDER_OPTIONS = ["Male", "Female", "Other"]
 
 
-# ---------------------------------------------------------------------------
-# Database operations
-# ---------------------------------------------------------------------------
 
 def get_all_students(search: str = "", class_id=None):
     """Return students filtered by search text and class."""
@@ -84,8 +82,6 @@ def get_all_students(search: str = "", class_id=None):
             JOIN classes c ON c.id = s.class_id
         """
 
-        # An exact roll-number match takes priority. This prevents a short
-        # roll number (e.g. "3") from also matching phone numbers.
         if search:
             exact_conditions = ["LOWER(s.admission_no) = LOWER(?)"]
             exact_params: list = [search]
@@ -243,7 +239,8 @@ def add_student(
     address="",
 ) -> tuple[bool, str]:
     roll_number = (roll_number or "").strip()
-    name = (name or "").strip()
+    name = title_case_name(name)
+    parent_name = title_case_name(parent_name)
 
     ok, message = _validate_student(
         roll_number, name, dob, gender, class_id, phone, email
@@ -306,7 +303,8 @@ def update_student(
     address="",
 ) -> tuple[bool, str]:
     roll_number = (roll_number or "").strip()
-    name = (name or "").strip()
+    name = title_case_name(name)
+    parent_name = title_case_name(parent_name)
 
     ok, message = _validate_student(
         roll_number, name, dob, gender, class_id, phone, email
@@ -395,9 +393,6 @@ def delete_student(student_id: int) -> tuple[bool, str]:
         conn.close()
 
 
-# ---------------------------------------------------------------------------
-# Page helpers
-# ---------------------------------------------------------------------------
 
 def _clear_keys(keys) -> None:
     for key in keys:
@@ -445,15 +440,16 @@ def _apply_pending_update_reset() -> None:
     """Clear the update form after a successful save."""
     if not st.session_state.pop("_pending_update_reset", False):
         return
+    _bump_epoch("update_form_epoch")
     _bump_epoch("update_epoch")
     _clear_update_roll_keys()
     _clear_update_fields()
-    st.session_state.pop("update_class", None)
 
 
 def _apply_pending_delete_reset() -> None:
     """Recreate the delete roll dropdown empty after cancel or deletion."""
     if st.session_state.pop("_pending_delete_reset", False):
+        _bump_epoch("delete_form_epoch")
         _bump_epoch("delete_epoch")
         _clear_delete_roll_keys()
 
@@ -499,9 +495,6 @@ def _student_details_grid(student) -> None:
     )
 
 
-# ---------------------------------------------------------------------------
-# Directory search
-# ---------------------------------------------------------------------------
 
 def _student_profile(student) -> None:
     """Render one student's full record as a clean, readable profile card."""
@@ -614,26 +607,11 @@ def _render_directory_search(class_options, class_names) -> None:
     _student_profile(student)
 
 
-# ---------------------------------------------------------------------------
-# Add student
-# ---------------------------------------------------------------------------
 
 def _apply_pending_add_clear() -> None:
     if not st.session_state.pop("_pending_add_clear", False):
         return
-    _clear_keys(
-        [
-            "add_roll",
-            "add_name",
-            "add_dob",
-            "add_age_display",
-            "add_gender",
-            "add_parent",
-            "add_phone",
-            "add_email",
-            "add_address",
-        ]
-    )
+    _bump_epoch("add_form_epoch")
 
 
 def _render_add_student(class_options, class_names) -> None:
@@ -651,13 +629,13 @@ def _render_add_student(class_options, class_names) -> None:
             add_class = st.selectbox(
                 "Class *",
                 class_names,
-                key="add_class",
+                key=f"add_class_{st.session_state.get('add_form_epoch', 0)}",
             )
         with row_one[1]:
             roll_number = st.text_input(
                 "Roll Number *",
                 placeholder="e.g. 101",
-                key="add_roll",
+                key=f"add_roll_{st.session_state.get('add_form_epoch', 0)}",
             )
 
         row_two = st.columns([1, 1], gap="medium")
@@ -665,7 +643,7 @@ def _render_add_student(class_options, class_names) -> None:
             student_name = st.text_input(
                 "Student Name *",
                 placeholder="Enter full name",
-                key="add_name",
+                key=f"add_name_{st.session_state.get('add_form_epoch', 0)}",
             )
         with row_two[1]:
             dob = st.date_input(
@@ -674,7 +652,7 @@ def _render_add_student(class_options, class_names) -> None:
                 min_value=date(1990, 1, 1),
                 max_value=date.today(),
                 format="DD/MM/YYYY",
-                key="add_dob",
+                key=f"add_dob_{st.session_state.get('add_form_epoch', 0)}",
             )
 
         row_three = st.columns([1, 1], gap="medium")
@@ -684,13 +662,13 @@ def _render_add_student(class_options, class_names) -> None:
                 "Age (calculated)",
                 value=str(age) if age is not None else "Select date of birth",
                 disabled=True,
-                key="add_age_display",
+                key=f"add_age_display_{st.session_state.get('add_form_epoch', 0)}",
             )
         with row_three[1]:
             parent_name = st.text_input(
                 "Parent / Guardian Name",
                 placeholder="Enter parent or guardian name",
-                key="add_parent",
+                key=f"add_parent_{st.session_state.get('add_form_epoch', 0)}",
             )
 
         row_four = st.columns([1, 1], gap="medium")
@@ -698,27 +676,27 @@ def _render_add_student(class_options, class_names) -> None:
             email = st.text_input(
                 "Parent Email",
                 placeholder="parent@example.com",
-                key="add_email",
+                key=f"add_email_{st.session_state.get('add_form_epoch', 0)}",
             )
         with row_four[1]:
             phone = st.text_input(
                 "Parent Contact Number",
                 placeholder="10-digit contact number",
                 max_chars=10,
-                key="add_phone",
+                key=f"add_phone_{st.session_state.get('add_form_epoch', 0)}",
             )
 
         address = st.text_area(
             "Address",
             placeholder="Optional residential address",
             height=68,
-            key="add_address",
+            key=f"add_address_{st.session_state.get('add_form_epoch', 0)}",
         )
 
         gender = st.selectbox(
             "Gender *",
             ["Select Gender"] + GENDER_OPTIONS,
-            key="add_gender",
+            key=f"add_gender_{st.session_state.get('add_form_epoch', 0)}",
         )
 
     add_class_id = class_options[add_class]
@@ -749,9 +727,6 @@ def _render_add_student(class_options, class_names) -> None:
             st.error(message)
 
 
-# ---------------------------------------------------------------------------
-# Update student (Class -> Roll Number -> Details -> Edit -> Save)
-# ---------------------------------------------------------------------------
 
 def _render_update_student(class_options, class_names) -> None:
     section_heading(
@@ -768,7 +743,7 @@ def _render_update_student(class_options, class_names) -> None:
         class_names,
         index=None,
         placeholder="Select a class",
-        key="update_class",
+        key=f"update_class_{st.session_state.get('update_form_epoch', 0)}",
         on_change=_reset_update_selection,
     )
 
@@ -920,9 +895,6 @@ def _render_update_student(class_options, class_names) -> None:
                     st.error(message)
 
 
-# ---------------------------------------------------------------------------
-# Delete student (Class -> Roll Number -> Details -> Confirm / Cancel)
-# ---------------------------------------------------------------------------
 
 def _render_delete_student(class_options, class_names) -> None:
     section_heading(
@@ -939,7 +911,7 @@ def _render_delete_student(class_options, class_names) -> None:
         class_names,
         index=None,
         placeholder="Select a class",
-        key="delete_class",
+        key=f"delete_class_{st.session_state.get('delete_form_epoch', 0)}",
         on_change=_reset_delete_selection,
     )
 
@@ -1023,9 +995,6 @@ def _render_delete_student(class_options, class_names) -> None:
             st.rerun()
 
 
-# ---------------------------------------------------------------------------
-# Student Directory page
-# ---------------------------------------------------------------------------
 
 def show_student_directory() -> None:
     classes = get_classes()
@@ -1046,7 +1015,6 @@ def show_student_directory() -> None:
         empty_state("🏫", "No classes found", "Please initialise the database first.")
         return
 
-    # Migrate a section value persisted by the previous tab name.
     if st.session_state.get("student_directory_section") == "Directory":
         st.session_state["student_directory_section"] = "Search Student"
 

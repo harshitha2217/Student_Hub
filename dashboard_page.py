@@ -193,25 +193,19 @@ def show_dashboard(teacher_email: str) -> None:
         stats = get_dashboard_stats(selected_class_id)
         student_averages = get_student_averages(selected_class_id)
 
-            # class note removed
     card_cols = st.columns(3, gap="medium")
     cards = [
         (
             "Total students",
             str(stats["total_students"]),
-            # f"{stats['assessed']} assessed · {stats['without_marks']} awaiting marks",
-            # "purple",
         ),
         (
             "Classes",
             str(len(classes)),
-            # f"Class 1 through Class {classes[-1]['class_name'].split()[-1]}",
-            # "purple",
         ),
         (
             "Subjects",
             str(stats["total_subjects"]),
-            # "purple",
         ),
     ]
     for column, card in zip(card_cols, cards):
@@ -220,9 +214,6 @@ def show_dashboard(teacher_email: str) -> None:
 
 
 
-    # ------------------------------------------------------------------
-    # School overview and student support
-    # ------------------------------------------------------------------
     section_heading(
         "SCHOOL OVERVIEW",
         "Class overview",
@@ -264,13 +255,7 @@ def show_dashboard(teacher_email: str) -> None:
             ),
         },
     )
-    st.caption(
-        "Class averages stay blank until marks are recorded for that class."
-    )
 
-    # ------------------------------------------------------------------
-    # Whole-school quick actions
-    # ------------------------------------------------------------------
     section_heading(
         "WHOLE SCHOOL",
         "Across all classes",

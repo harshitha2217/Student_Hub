@@ -28,9 +28,6 @@ _EMAIL_KEYS = ("TEACHER_EMAIL", "teacher_email", "EMAIL", "email")
 _PASSWORD_KEYS = ("TEACHER_PASSWORD", "teacher_password", "PASSWORD", "password")
 
 
-# ---------------------------------------------------------------------------
-# PASSWORD HASHING
-# ---------------------------------------------------------------------------
 
 def hash_password(password: str) -> str:
     """Return a salted PBKDF2-HMAC-SHA256 hash in 'salt$hash' format."""
@@ -59,9 +56,6 @@ def verify_password(password: str, stored_hash: str) -> bool:
         return False
 
 
-# ---------------------------------------------------------------------------
-# TEACHER ACCOUNTS
-# ---------------------------------------------------------------------------
 
 def create_teacher(email: str, password: str) -> tuple[bool, str]:
     """Create one teacher account. Duplicate emails are rejected."""
@@ -150,16 +144,11 @@ def has_teacher_account() -> bool:
         conn.close()
 
 
-# ---------------------------------------------------------------------------
-# FIRST-RUN PROVISIONING FROM STREAMLIT SECRETS
-# ---------------------------------------------------------------------------
 
 def _secrets_mapping():
     """Return parsed st.secrets, or an empty mapping when no file is present."""
     try:
         mapping = st.secrets
-        # Force Streamlit to parse the file now: without this, a missing
-        # secrets.toml raises on the first key lookup instead of here.
         mapping.to_dict()
         return mapping
     except Exception:

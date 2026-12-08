@@ -126,9 +126,6 @@ def _result_label(percentage) -> str:
     return "Pass" if percentage >= 40 else "Fail"
 
 
-# ---------------------------------------------------------------------------
-# Marks entry
-# ---------------------------------------------------------------------------
 
 def _apply_pending_marks_reset() -> None:
     if not st.session_state.pop("_pending_marks_reset", False):
@@ -205,8 +202,6 @@ def _render_marks_entry(class_names, class_options, exam_options, year_options) 
     student_id = selected_student["id"]
     context = (student_id, marks_exam, marks_year)
 
-    # After a successful save the entry fields are cleared once, before the
-    # number inputs are created. Saved marks remain untouched in SQLite.
     reset_entry = st.session_state.pop("_reset_mark_inputs", None) == context
     if reset_entry:
         _clear_mark_entry_state()
@@ -283,7 +278,6 @@ def _render_marks_entry(class_names, class_options, exam_options, year_options) 
         else:
             st.error(message)
 
-    # Saved marks are always read from SQLite so the summary is reliable.
     saved = get_marks_map(student_id, marks_exam, marks_year)
     saved_rows = [
         {
@@ -312,9 +306,6 @@ def _render_marks_entry(class_names, class_options, exam_options, year_options) 
     )
 
 
-# ---------------------------------------------------------------------------
-# Generate report
-# ---------------------------------------------------------------------------
 
 def _render_generate_report(class_names, class_options, exam_options, year_options) -> None:
     section_heading(
@@ -604,9 +595,6 @@ def _render_generate_report(class_names, class_options, exam_options, year_optio
             )
 
 
-# ---------------------------------------------------------------------------
-# Page
-# ---------------------------------------------------------------------------
 
 def show_academics_page() -> None:
     page_header(
